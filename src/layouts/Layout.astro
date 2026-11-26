@@ -17,7 +17,6 @@ import "../styles/global.css";
 		<title>Guillermo Mora Mortes</title>
 		<script is:inline>
 			(function () {
-				if (sessionStorage.getItem("langRedirectDone")) return;
 				const userLangs = navigator.languages || [navigator.language];
 				const prefersSpanish = userLangs.some((lang) =>
 					lang.toLowerCase().startsWith("es"),
@@ -25,7 +24,6 @@ import "../styles/global.css";
 				const currentPath = window.location.pathname;
 
 				if (prefersSpanish && !currentPath.startsWith("/es/")) {
-					sessionStorage.setItem("langRedirectDone", "1");
 					window.location.replace("/es" + currentPath);
 				}
 			})();
