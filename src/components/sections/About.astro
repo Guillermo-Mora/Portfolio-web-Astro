@@ -1,0 +1,226 @@
+---
+import type { ImageMetadata } from "astro";
+import type { PortfolioContent } from "../../data/portfolio";
+import SectionLabel from "../ui/SectionLabel.astro";
+import Portrait from "../ui/Portrait.astro";
+import portraitImage from "../../images/guillermo-mora-mortes.jpg";
+
+interface Props {
+  content: PortfolioContent;
+}
+
+const { content } = Astro.props;
+const image: ImageMetadata = portraitImage;
+---
+
+<section
+  id={content.about.id}
+  class="section about"
+  aria-labelledby="about-title"
+>
+  <div class="container">
+    <SectionLabel index="05" label={content.about.label} />
+
+    <div class="about__grid">
+      <div class="about__portrait" data-reveal>
+        <Portrait
+          image={image}
+          alt={content.about.portraitAlt}
+          caption={content.about.portraitCaption}
+        />
+      </div>
+
+      <div class="about__body">
+        <h2 id="about-title" class="section-heading" data-split>
+          {content.about.title}
+        </h2>
+        <p class="section-lede">{content.about.description}</p>
+
+        <div class="about__bio" data-reveal>
+          {content.about.bio.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+
+        <div class="about__languages" data-reveal>
+          <h3 class="about__subheading">{content.about.languagesLabel}</h3>
+          <ul class="about__language-list">
+            {
+              content.about.languages.map((language) => (
+                <li>
+                  <span class="about__language-dot" aria-hidden="true"></span>
+                  {language}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div
+          id={content.about.educationId}
+          class="about__education"
+          data-reveal
+        >
+          <h3 id="education-title" class="about__subheading">
+            {content.about.educationLabel}
+          </h3>
+          <ol class="about__education-list">
+            {
+              content.about.education.map((entry) => (
+                <li class="about__education-entry">
+                  <div class="about__education-main">
+                    <h4>{entry.title}</h4>
+                    <p>
+                      {entry.place}
+                      <span class="about__education-location">
+                        {entry.location}
+                      </span>
+                    </p>
+                  </div>
+                  <div class="about__education-meta">
+                    <span>{entry.date}</span>
+                    <span>{entry.grade}</span>
+                  </div>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(32px, 6vw, 72px);
+    align-items: start;
+  }
+
+  .about__portrait {
+    width: 100%;
+    max-width: 400px;
+  }
+
+  .about__body {
+    min-width: 0;
+  }
+
+  .about__bio {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    max-width: 64ch;
+    margin-top: var(--space-6);
+    color: var(--color-text-muted);
+    font-size: var(--text-lg);
+    line-height: 1.55;
+  }
+
+  .about__languages {
+    margin-top: clamp(32px, 5vw, 48px);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--color-line);
+  }
+
+  .about__subheading {
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .about__language-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-5);
+    margin-top: var(--space-3);
+    list-style: none;
+  }
+
+  .about__language-list li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--color-text);
+    font-size: var(--text-sm);
+  }
+
+  .about__language-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background-color: var(--color-signal);
+  }
+
+  .about__education {
+    margin-top: clamp(32px, 5vw, 48px);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--color-line);
+    scroll-margin-top: calc(var(--header-height) + var(--space-4));
+  }
+
+  .about__education-list {
+    display: flex;
+    flex-direction: column;
+    margin-top: var(--space-4);
+    list-style: none;
+  }
+
+  .about__education-entry {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2);
+    padding-block: var(--space-4);
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .about__education-entry:first-child {
+    border-top: 1px solid var(--color-line);
+  }
+
+  .about__education-main h4 {
+    font-size: var(--text-base);
+    font-weight: 500;
+    line-height: 1.35;
+  }
+
+  .about__education-main p {
+    margin-top: var(--space-1);
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .about__education-location {
+    margin-left: var(--space-2);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+  }
+
+  .about__education-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .about__education-meta span:last-child {
+    color: var(--color-ice);
+  }
+
+  @media (min-width: 768px) {
+    .about__grid {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    }
+
+    .about__education-entry {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--gutter);
+    }
+  }
+</style>

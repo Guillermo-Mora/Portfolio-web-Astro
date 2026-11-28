@@ -1,0 +1,174 @@
+---
+import type { PortfolioContent } from "../../data/portfolio";
+import SectionLabel from "../ui/SectionLabel.astro";
+import { Icon } from "astro-icon/components";
+
+interface Props {
+  content: PortfolioContent;
+}
+
+const { content } = Astro.props;
+---
+
+<section
+  id={content.stack.id}
+  class="section stack"
+  aria-labelledby="stack-title"
+>
+  <div class="container">
+    <SectionLabel index="03" label={content.stack.label} />
+
+    <div class="stack__head">
+      <h2 id="stack-title" class="section-heading" data-split>
+        {content.stack.title}
+      </h2>
+      <p class="section-lede">{content.stack.description}</p>
+    </div>
+
+    <div class="stack__core" data-reveal>
+      <h3 class="stack__core-label">{content.stack.coreLabel}</h3>
+      <ul class="stack__core-list">
+        {
+          content.stack.core.map((tech) => (
+            <li class="stack__core-item">
+              <span class="stack__core-icon" aria-hidden="true">
+                <Icon name={tech.icon} width={22} height={22} />
+              </span>
+              <span>{tech.name}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="stack__groups" data-reveal>
+      <h3 class="stack__groups-label">{content.stack.groupsLabel}</h3>
+      <div class="stack__group-grid">
+        {
+          content.stack.groups.map((group) => (
+            <div class="stack__group">
+              <h4 class="stack__group-label">{group.label}</h4>
+              <ul class="tag-list">
+                {group.items.map((item) => (
+                  <li>
+                    <span class="tag">{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .stack__head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    max-width: 62ch;
+  }
+
+  .stack__core {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    margin-top: clamp(40px, 6vw, 64px);
+    padding: clamp(20px, 4vw, 32px);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-lg);
+    background:
+      linear-gradient(
+        140deg,
+        color-mix(in srgb, var(--color-signal) 5%, transparent),
+        transparent 50%
+      ),
+      var(--color-surface);
+  }
+
+  .stack__core-label,
+  .stack__groups-label {
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .stack__core-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3) var(--space-5);
+    list-style: none;
+  }
+
+  .stack__core-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-width: 0;
+    font-size: var(--text-sm);
+  }
+
+  .stack__core-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-bg);
+    color: var(--color-signal);
+  }
+
+  .stack__groups {
+    margin-top: clamp(40px, 6vw, 64px);
+    padding-top: clamp(32px, 5vw, 48px);
+    border-top: 1px solid var(--color-line);
+  }
+
+  .stack__group-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6) var(--gutter);
+    margin-top: var(--space-5);
+  }
+
+  .stack__group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    min-width: 0;
+  }
+
+  .stack__group-label {
+    color: var(--color-text);
+    font-size: var(--text-base);
+    font-weight: 500;
+  }
+
+  @media (min-width: 640px) {
+    .stack__core-list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .stack__group-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .stack__core-list {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    .stack__group-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

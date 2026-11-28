@@ -1,70 +1,190 @@
 ---
 import "../styles/global.css";
+import type { PortfolioContent } from "../data/portfolio";
+import { localizedPath } from "../i18n";
+import SkipLink from "../components/layout/SkipLink.astro";
+import Header from "../components/layout/Header.astro";
+import MobileDock from "../components/layout/MobileDock.astro";
+import Footer from "../components/layout/Footer.astro";
+
+interface Props {
+  content: PortfolioContent;
+}
+
+const { content } = Astro.props;
+
+const site = Astro.site ?? new URL("https://guillermo-mora.github.io");
+const canonical = new URL(localizedPath(content.locale), site).toString();
+const englishUrl = new URL("/", site).toString();
+const spanishUrl = new URL("/es/", site).toString();
+const ogImage = new URL("/og-image.png", site).toString();
+const sameAs = content.contact.links.map((link) => link.url);
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: content.hero.name,
+  jobTitle: content.hero.role,
+  description: content.metadata.description,
+  url: canonical,
+  image: ogImage,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Valencia",
+    addressCountry: "ES",
+  },
+  sameAs,
+  knowsLanguage: ["es", "ca", "en"],
+};
 ---
 
 <!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<meta
-			name="google-site-verification"
-			content="ZwCfdD8h8o2EbgGHtGH-dy3xpTMEQJtAcgxCxplmxqg"
-		/>
-		<link rel="icon" type="image/svg+xml" href="/favicon.ico" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Guillermo Mora Mortes</title>
-		<script is:inline>
-			(function () {
-				const userLangs = navigator.languages || [navigator.language];
-				const prefersSpanish = userLangs.some((lang) =>
-					lang.toLowerCase().startsWith("es"),
-				);
-				const currentPath = window.location.pathname;
+<html lang={content.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080a09" />
+    <meta name="author" content={content.hero.name} />
 
-				if (prefersSpanish && !currentPath.startsWith("/es/")) {
-					window.location.replace("/es" + currentPath);
-				}
-			})();
-		</script>
-	</head>
-	<!-- Google tag (gtag.js) -->
-	<script
-		is:inline
-		async
-		src="https://www.googletagmanager.com/gtag/js?id=G-HBXR94MSPB"></script>
-	<script is:inline>
-		window.dataLayer = window.dataLayer || [];
-		function gtag() {
-			dataLayer.push(arguments);
-		}
-		gtag("js", new Date());
+    <title>{content.metadata.title}</title>
+    <meta name="description" content={content.metadata.description} />
+    <link rel="canonical" href={canonical} />
 
-		gtag("config", "G-HBXR94MSPB");
-	</script>
-	<body>
-		<slot />
-	</body>
+    <link rel="alternate" hreflang="en" href={englishUrl} />
+    <link rel="alternate" hreflang="es" href={spanishUrl} />
+    <link rel="alternate" hreflang="x-default" href={englishUrl} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={content.hero.name} />
+    <meta property="og:title" content={content.metadata.title} />
+    <meta property="og:description" content={content.metadata.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={content.metadata.ogImageAlt} />
+    <meta property="og:locale" content={content.metadata.ogLocale} />
+    <meta
+      property="og:locale:alternate"
+      content={content.metadata.ogLocaleAlternate}
+    />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={content.metadata.title} />
+    <meta name="twitter:description" content={content.metadata.description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={content.metadata.ogImageAlt} />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <link
+      rel="preload"
+      href="/fonts/roboto-flex-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    <meta
+      name="google-site-verification"
+      content="ZwCfdD8h8o2EbgGHtGH-dy3xpTMEQJtAcgxCxplmxqg"
+    />
+
+    <script is:inline>
+      (function () {
+        try {
+          var key = "gm-locale";
+          var stored = null;
+          try {
+            stored = window.localStorage.getItem(key);
+          } catch (error) {
+            stored = null;
+          }
+
+          var path = window.location.pathname;
+          var isSpanish = path === "/es" || path.indexOf("/es/") === 0;
+          var atRoot = path === "/" || path === "/index.html";
+          var hasStored = stored === "en" || stored === "es";
+          var target = hasStored ? stored : null;
+
+          var prefersSpanish = false;
+          if (!hasStored) {
+            var languages =
+              navigator.languages && navigator.languages.length
+                ? navigator.languages
+                : [navigator.language || ""];
+            for (var index = 0; index < languages.length; index += 1) {
+              if (/^es(-|$)/i.test(languages[index])) {
+                prefersSpanish = true;
+                break;
+              }
+            }
+          }
+
+          var hash = window.location.hash || "";
+          if (hasStored) {
+            // An explicit choice wins on either route.
+            if (target === "es" && !isSpanish) {
+              window.location.replace("/es/" + hash);
+            } else if (target === "en" && isSpanish) {
+              window.location.replace("/" + hash);
+            }
+          } else if (atRoot && prefersSpanish) {
+            // First visit: detect only at the root, so a direct /es/ link
+            // always renders Spanish and hreflang targets stay indexable.
+            window.location.replace("/es/" + hash);
+          }
+        } catch (error) {
+          /* Language detection is an enhancement; never block the page. */
+        }
+      })();
+    </script>
+
+    <script
+      is:inline
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-HBXR94MSPB"
+    ></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-HBXR94MSPB");
+    </script>
+
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(jsonLd)}
+    ></script>
+  </head>
+
+  <body>
+    <SkipLink label={content.skipLink} />
+    <Header content={content} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer content={content} />
+    <MobileDock content={content} />
+
+    <script>
+      import { initAnalytics } from "../scripts/analytics";
+      import { initLanguage } from "../scripts/language";
+      import { initClocks } from "../scripts/clock";
+      import { initNav } from "../scripts/nav";
+      import { initSignalWave } from "../scripts/signal";
+      import { initMotion } from "../scripts/motion";
+
+      initAnalytics();
+      initLanguage();
+      initClocks();
+      initNav();
+      initSignalWave();
+      initMotion();
+    </script>
+  </body>
 </html>
-
-<style>
-	@font-face {
-		font-family: JetBrainsMono;
-		src: url(/fonts/JetBrainsMono-VariableFont_wght.ttf);
-	}
-	html {
-		margin: 0;
-		width: 100%;
-		scroll-behavior: smooth;
-	}
-	body {
-		margin: 0;
-		width: 100%;
-		font-family: JetBrainsMono;
-		display: flex;
-		flex-direction: column;
-		justify-content: center;
-		color: var(--c1);
-	}
-</style>

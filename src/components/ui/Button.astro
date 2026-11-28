@@ -1,0 +1,143 @@
+---
+import { Icon } from "astro-icon/components";
+
+interface Props {
+  href: string;
+  variant?: "primary" | "secondary" | "ghost";
+  external?: boolean;
+  download?: boolean;
+  icon?: string;
+  class?: string;
+  ariaLabel?: string;
+  externalLabel?: string;
+  event?: "cv_download" | "outbound_click" | "language_switch";
+  locale?: string;
+  file?: string;
+  linkCategory?: string;
+  project?: string;
+  from?: string;
+  to?: string;
+  magnetic?: boolean;
+}
+
+const {
+  href,
+  variant = "primary",
+  external = false,
+  download = false,
+  icon,
+  class: className,
+  ariaLabel,
+  externalLabel = "opens in a new tab",
+  event,
+  locale,
+  file,
+  linkCategory,
+  project,
+  from,
+  to,
+  magnetic = false,
+} = Astro.props;
+---
+
+<a
+  href={href}
+  class:list={["button", `button--${variant}`, className]}
+  target={external ? "_blank" : undefined}
+  rel={external ? "noopener noreferrer" : undefined}
+  download={download ? "" : undefined}
+  aria-label={ariaLabel}
+  data-event={event}
+  data-locale={locale}
+  data-file={file}
+  data-link-category={linkCategory}
+  data-project={project}
+  data-from={from}
+  data-to={to}
+  data-magnetic={magnetic ? "" : undefined}
+>
+  {icon && <Icon name={icon} width={18} height={18} aria-hidden="true" />}
+  <span class="button__label"><slot /></span>
+  {external && (
+    <Icon
+      name="solar:arrow-right-up-linear"
+      width={16}
+      height={16}
+      aria-hidden="true"
+    />
+  )}
+  {external && <span class="sr-only"> ({externalLabel})</span>}
+</a>
+
+<style>
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: 44px;
+    padding: var(--space-3) var(--space-5);
+    border: 1px solid transparent;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out),
+      transform var(--duration-fast) var(--ease-out);
+  }
+
+  .button--primary {
+    background-color: var(--color-signal);
+    border-color: var(--color-signal);
+    color: var(--color-bg);
+  }
+
+  .button--primary:hover,
+  .button--primary:focus-visible {
+    background-color: var(--color-text);
+    border-color: var(--color-text);
+  }
+
+  .button--secondary {
+    background-color: transparent;
+    border-color: var(--color-line);
+    color: var(--color-text);
+  }
+
+  .button--secondary:hover,
+  .button--secondary:focus-visible {
+    border-color: var(--color-signal);
+    color: var(--color-signal);
+  }
+
+  .button--ghost {
+    min-height: 40px;
+    padding: var(--space-2) var(--space-4);
+    background-color: transparent;
+    border-color: var(--color-line);
+    color: var(--color-text-muted);
+  }
+
+  .button--ghost:hover,
+  .button--ghost:focus-visible {
+    border-color: var(--color-signal);
+    color: var(--color-signal);
+  }
+
+  .button :global(svg) {
+    flex-shrink: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .button {
+      transition: none;
+    }
+  }
+</style>

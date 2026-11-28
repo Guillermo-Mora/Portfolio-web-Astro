@@ -1,0 +1,160 @@
+---
+import type { PortfolioContent } from "../../data/portfolio";
+import LanguageToggle from "../ui/LanguageToggle.astro";
+import Button from "../ui/Button.astro";
+
+interface Props {
+  content: PortfolioContent;
+}
+
+const { content } = Astro.props;
+const cvFile = content.contact.cv.href.split("/").pop() ?? "cv.pdf";
+---
+
+<header class="site-header">
+  <div class="site-header__inner container">
+    <a
+      class="wordmark"
+      href="#top"
+      aria-label={`${content.hero.name} — ${content.hero.role}`}
+    >
+      GM<span aria-hidden="true">.</span>
+    </a>
+
+    <nav class="site-nav" aria-label={content.a11y.mainNavigation}>
+      {
+        content.navigation.map((item) => (
+          <a href={`#${item.id}`} data-nav-link>
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="site-header__actions">
+      <LanguageToggle
+        locale={content.locale}
+        label={content.a11y.languageToggle}
+        currentLabel={content.a11y.currentLanguage}
+      />
+      <span class="site-header__cv">
+        <Button
+          href={content.contact.cv.href}
+          variant="secondary"
+          download
+          icon="solar:download-minimalistic-linear"
+          event="cv_download"
+          locale={content.locale}
+          file={cvFile}
+          ariaLabel={content.a11y.cvDownloadLabel}
+        >
+          {content.contact.cv.label}
+        </Button>
+      </span>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 100;
+    border-bottom: 1px solid
+      color-mix(in srgb, var(--color-line) 70%, transparent);
+    background-color: color-mix(in srgb, var(--color-bg) 82%, transparent);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-5);
+    min-height: var(--header-height);
+  }
+
+  .wordmark {
+    color: var(--color-text);
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 750;
+    letter-spacing: -0.05em;
+    text-decoration: none;
+  }
+
+  .wordmark span {
+    color: var(--color-signal);
+  }
+
+  .site-nav {
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+  }
+
+  .site-nav a {
+    position: relative;
+    padding-block: var(--space-2);
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.1em;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+
+  .site-nav a::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 1px;
+    background-color: var(--color-signal);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform var(--duration-fast) var(--ease-out);
+  }
+
+  .site-nav a:hover,
+  .site-nav a:focus-visible,
+  .site-nav a[aria-current="location"] {
+    color: var(--color-text);
+  }
+
+  .site-nav a:hover::after,
+  .site-nav a:focus-visible::after,
+  .site-nav a[aria-current="location"]::after {
+    transform: scaleX(1);
+  }
+
+  .site-header__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .site-header__cv {
+    display: inline-flex;
+  }
+
+  @media (max-width: 1023px) {
+    .site-nav {
+      display: none;
+    }
+  }
+
+  @media (max-width: 639px) {
+    .site-header__cv {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-nav a,
+    .site-nav a::after {
+      transition: none;
+    }
+  }
+</style>

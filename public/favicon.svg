@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Guillermo Mora Mortes">
+  <rect width="64" height="64" rx="14" fill="#080A09"/>
+  <rect x="1" y="1" width="62" height="62" rx="13" fill="none" stroke="#2A322D"/>
+  <text x="10" y="43" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="27" font-weight="700" letter-spacing="-1.5" fill="#F2F0E9">GM</text>
+  <circle cx="50" cy="41" r="4.5" fill="#C6F24E"/>
+</svg>

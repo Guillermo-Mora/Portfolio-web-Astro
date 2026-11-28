@@ -1,0 +1,135 @@
+---
+import type { PortfolioContent } from "../../data/portfolio";
+import SectionLabel from "../ui/SectionLabel.astro";
+
+interface Props {
+  content: PortfolioContent;
+}
+
+const { content } = Astro.props;
+---
+
+<section
+  id={content.experience.id}
+  class="section experience"
+  aria-labelledby="experience-title"
+>
+  <div class="container">
+    <SectionLabel index="04" label={content.experience.label} />
+
+    <div class="experience__head">
+      <h2 id="experience-title" class="section-heading" data-split>
+        {content.experience.title}
+      </h2>
+      <p class="section-lede">{content.experience.description}</p>
+    </div>
+
+    <ol class="experience__timeline">
+      {
+        content.experience.entries.map((entry) => (
+          <li class="experience__entry" data-reveal>
+            <div class="experience__date">
+              <span>{entry.date}</span>
+              {entry.note && <span class="experience__note">{entry.note}</span>}
+            </div>
+            <div class="experience__body">
+              <h3 class="experience__role">{entry.role}</h3>
+              <p class="experience__company">
+                <span>{entry.company}</span>
+                <span class="experience__location">{entry.location}</span>
+              </p>
+              <p class="experience__summary">{entry.summary}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .experience__head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    max-width: 62ch;
+  }
+
+  .experience__timeline {
+    display: flex;
+    flex-direction: column;
+    margin-top: clamp(40px, 6vw, 64px);
+    list-style: none;
+  }
+
+  .experience__entry {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+    padding-block: var(--space-6);
+    border-top: 1px solid var(--color-line);
+  }
+
+  .experience__entry:last-child {
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .experience__date {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    color: var(--color-ice);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.04em;
+  }
+
+  .experience__note {
+    width: fit-content;
+    padding: 1px var(--space-2);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-pill);
+    color: var(--color-text-muted);
+    letter-spacing: 0;
+  }
+
+  .experience__body {
+    max-width: 68ch;
+  }
+
+  .experience__role {
+    font-size: var(--text-lg);
+    font-weight: 550;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+
+  .experience__company {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-2);
+    margin-top: var(--space-1);
+    color: var(--color-signal);
+    font-size: var(--text-sm);
+  }
+
+  .experience__location {
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+  }
+
+  .experience__summary {
+    margin-top: var(--space-3);
+    color: var(--color-text-muted);
+    line-height: 1.6;
+  }
+
+  @media (min-width: 768px) {
+    .experience__entry {
+      grid-template-columns: minmax(160px, 2fr) minmax(0, 7fr);
+      gap: var(--gutter);
+    }
+  }
+</style>

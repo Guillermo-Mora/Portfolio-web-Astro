@@ -1,0 +1,100 @@
+---
+import type { Locale } from "../../data/portfolio";
+import { localizedPath } from "../../i18n";
+
+interface Props {
+  locale: Locale;
+  label: string;
+  currentLabel: string;
+  compact?: boolean;
+}
+
+const { locale, label, currentLabel, compact = false } = Astro.props;
+
+const options: { locale: Locale; label: string; href: string }[] = [
+  { locale: "en", label: "EN", href: localizedPath("en") },
+  { locale: "es", label: "ES", href: localizedPath("es") },
+];
+---
+
+<div
+  class:list={["language-toggle", { "language-toggle--compact": compact }]}
+  role="group"
+  aria-label={label}
+  data-locale-toggle
+>
+  {
+    options.map((option) => {
+      const active = option.locale === locale;
+      return (
+        <a
+          href={option.href}
+          data-locale-target={option.locale}
+          data-base-path={option.href}
+          data-event="language_switch"
+          data-from={locale}
+          data-to={option.locale}
+          hreflang={option.locale}
+          lang={option.locale}
+          aria-current={active ? "true" : undefined}
+          aria-label={
+            active ? `${option.label} — ${currentLabel}` : option.label
+          }
+        >
+          {option.label}
+        </a>
+      );
+    })
+  }
+</div>
+
+<style>
+  .language-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-surface);
+  }
+
+  .language-toggle a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 42px;
+    min-height: 36px;
+    padding: 0 var(--space-2);
+    border-radius: var(--radius-pill);
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out);
+  }
+
+  .language-toggle a:hover,
+  .language-toggle a:focus-visible {
+    color: var(--color-text);
+  }
+
+  .language-toggle a[aria-current="true"] {
+    background-color: var(--color-text);
+    color: var(--color-bg);
+  }
+
+  .language-toggle--compact a {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .language-toggle a {
+      transition: none;
+    }
+  }
+</style>

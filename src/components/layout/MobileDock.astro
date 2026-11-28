@@ -1,0 +1,106 @@
+---
+import type { PortfolioContent } from "../../data/portfolio";
+import LanguageToggle from "../ui/LanguageToggle.astro";
+
+interface Props {
+  content: PortfolioContent;
+}
+
+const { content } = Astro.props;
+const items = content.navigation.slice(0, 4);
+---
+
+<nav class="mobile-dock" aria-label={content.a11y.mobileNavigation}>
+  <ul class="mobile-dock__list">
+    {
+      items.map((item, index) => (
+        <li>
+          <a href={`#${item.id}`} data-nav-link>
+            <span class="mobile-dock__index" aria-hidden="true">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <span class="mobile-dock__label">{item.label}</span>
+          </a>
+        </li>
+      ))
+    }
+    <li class="mobile-dock__language">
+      <LanguageToggle
+        locale={content.locale}
+        label={content.a11y.languageToggle}
+        currentLabel={content.a11y.currentLanguage}
+        compact
+      />
+    </li>
+  </ul>
+</nav>
+
+<style>
+  .mobile-dock {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 100;
+    display: none;
+    padding: var(--space-2) var(--space-3)
+      calc(var(--space-2) + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--color-line);
+    background-color: color-mix(in srgb, var(--color-bg) 92%, transparent);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+
+  .mobile-dock__list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+    align-items: center;
+    gap: var(--space-1);
+    list-style: none;
+  }
+
+  .mobile-dock__list > li > a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-height: 48px;
+    padding: var(--space-1);
+    border-radius: var(--radius-sm);
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .mobile-dock__list > li > a:hover,
+  .mobile-dock__list > li > a:focus-visible,
+  .mobile-dock__list > li > a[aria-current="location"] {
+    background-color: var(--color-surface);
+    color: var(--color-text);
+  }
+
+  .mobile-dock__index {
+    color: var(--color-signal);
+    font-size: 0.5625rem;
+    letter-spacing: 0.1em;
+  }
+
+  .mobile-dock__label {
+    font-size: 0.6rem;
+    letter-spacing: 0.02em;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+
+  .mobile-dock__language {
+    padding-left: var(--space-1);
+  }
+
+  @media (max-width: 899px) {
+    .mobile-dock {
+      display: block;
+    }
+  }
+</style>
