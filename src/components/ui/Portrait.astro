@@ -5,29 +5,40 @@ import type { ImageMetadata } from "astro";
 interface Props {
   image: ImageMetadata;
   alt: string;
-  caption: string;
+  caption?: string;
+  variant?: "hero" | "about";
+  loading?: "eager" | "lazy";
+  fetchpriority?: "high" | "auto" | "low";
 }
 
-const { image, alt, caption } = Astro.props;
+const {
+  image,
+  alt,
+  caption,
+  variant = "about",
+  loading = "lazy",
+  fetchpriority = "auto",
+} = Astro.props;
 ---
 
-<figure class="portrait">
+<figure class:list={["portrait", `portrait--${variant}`]}>
   <div class="portrait__frame">
     <Picture
       src={image}
       formats={["avif", "webp"]}
       fallbackFormat="webp"
-      widths={[320, 480, 640]}
-      sizes="(min-width: 900px) 360px, 72vw"
+      widths={[320, 480, 640, 800]}
+      sizes="(min-width: 900px) 400px, 72vw"
       alt={alt}
-      loading="lazy"
+      loading={loading}
+      fetchpriority={fetchpriority}
       decoding="async"
       quality={82}
     />
     <span class="portrait__duotone" aria-hidden="true"></span>
     <span class="portrait__halftone" aria-hidden="true"></span>
   </div>
-  <figcaption class="portrait__caption">{caption}</figcaption>
+  {caption && <figcaption class="portrait__caption">{caption}</figcaption>}
 </figure>
 
 <style>
@@ -53,6 +64,10 @@ const { image, alt, caption } = Astro.props;
     object-fit: cover;
     object-position: center 35%;
     filter: grayscale(1) contrast(1.15) brightness(1.02);
+  }
+
+  .portrait--hero .portrait__frame :global(img) {
+    object-position: center 22%;
   }
 
   .portrait__duotone {

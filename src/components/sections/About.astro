@@ -1,16 +1,13 @@
 ---
-import type { ImageMetadata } from "astro";
 import type { PortfolioContent } from "../../data/portfolio";
-import SectionLabel from "../ui/SectionLabel.astro";
 import Portrait from "../ui/Portrait.astro";
-import portraitImage from "../../images/guillermo-mora-mortes.jpg";
+import { aboutPortrait } from "../../images/portraits";
 
 interface Props {
   content: PortfolioContent;
 }
 
 const { content } = Astro.props;
-const image: ImageMetadata = portraitImage;
 ---
 
 <section
@@ -19,14 +16,14 @@ const image: ImageMetadata = portraitImage;
   aria-labelledby="about-title"
 >
   <div class="container">
-    <SectionLabel index="05" label={content.about.label} />
-
     <div class="about__grid">
       <div class="about__portrait" data-reveal>
         <Portrait
-          image={image}
+          image={aboutPortrait}
           alt={content.about.portraitAlt}
           caption={content.about.portraitCaption}
+          variant="about"
+          loading="lazy"
         />
       </div>
 

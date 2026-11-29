@@ -7,9 +7,7 @@ interface Props {
   image: ImageMetadata;
   alt: string;
   kind: ProjectFrame;
-  caption: string;
   accent?: string;
-  figure?: string;
   loading?: "eager" | "lazy";
   fetchpriority?: "high" | "auto" | "low";
   sizes: string;
@@ -20,9 +18,7 @@ const {
   image,
   alt,
   kind,
-  caption,
   accent = "var(--color-signal)",
-  figure,
   loading = "lazy",
   fetchpriority = "auto",
   sizes,
@@ -50,10 +46,6 @@ const {
       <span class="media-frame__scanlines" aria-hidden="true"></span>
     )}
   </div>
-  <figcaption class="media-frame__caption">
-    {figure && <span class="media-frame__figure">{figure}</span>}
-    <span>{caption}</span>
-  </figcaption>
 </figure>
 
 <style>
@@ -87,22 +79,6 @@ const {
     object-fit: cover;
     object-position: center;
     transition: transform var(--duration-slow) var(--ease-out);
-  }
-
-  .media-frame__caption {
-    display: flex;
-    align-items: baseline;
-    gap: var(--space-3);
-    margin-top: var(--space-3);
-    color: var(--color-text-muted);
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    line-height: 1.5;
-  }
-
-  .media-frame__figure {
-    flex-shrink: 0;
-    color: var(--frame-accent);
   }
 
   .media-frame--phone .media-frame__stage {

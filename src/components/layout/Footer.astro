@@ -1,6 +1,5 @@
 ---
 import type { PortfolioContent } from "../../data/portfolio";
-import LanguageToggle from "../ui/LanguageToggle.astro";
 import { Icon } from "astro-icon/components";
 
 interface Props {
@@ -17,28 +16,7 @@ const { content } = Astro.props;
       <span>{content.footer.credits}</span>
     </div>
 
-    <div class="site-footer__meta">
-      <span class="site-footer__time">
-        <span>{content.footer.timeLabel}</span>
-        <time
-          data-clock
-          data-timezone="Europe/Madrid"
-          data-locale={content.locale}
-          datetime=""
-        >
-          --:--:--
-        </time>
-      </span>
-      <span class="site-footer__built">{content.footer.builtWith}</span>
-    </div>
-
     <div class="site-footer__actions">
-      <LanguageToggle
-        locale={content.locale}
-        label={content.a11y.languageToggle}
-        currentLabel={content.a11y.currentLanguage}
-        compact
-      />
       <a class="site-footer__top" href="#top">
         {content.footer.backToTop}
         <Icon name="solar:arrow-up-linear" width={16} height={16} aria-hidden="true" />
@@ -77,24 +55,6 @@ const { content } = Astro.props;
     font-size: 1rem;
     font-weight: 750;
     letter-spacing: -0.05em;
-  }
-
-  .site-footer__meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-2) var(--space-5);
-  }
-
-  .site-footer__time {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-  }
-
-  .site-footer__time time {
-    color: var(--color-ice);
-    font-variant-numeric: tabular-nums;
   }
 
   .site-footer__actions {

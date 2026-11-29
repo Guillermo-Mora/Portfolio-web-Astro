@@ -194,28 +194,6 @@ ol {
   border-top: 1px solid var(--color-line);
 }
 
-.section-label {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  margin-bottom: var(--space-6);
-  color: var(--color-text-muted);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
-.section-label__index {
-  color: var(--color-signal);
-}
-
-.section-label__line {
-  flex: 1;
-  height: 1px;
-  background-color: var(--color-line);
-}
-
 .section-heading {
   font-size: var(--text-2xl);
   font-weight: 650;

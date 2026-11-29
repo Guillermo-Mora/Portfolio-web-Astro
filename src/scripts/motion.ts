@@ -60,7 +60,7 @@ export async function initMotion(): Promise<void> {
   if (hero) {
     const words = hero.querySelectorAll(".split-word-inner");
     const introItems = hero.querySelectorAll(
-      ".hero__eyebrow, .hero__availability, .hero__intro, .hero__actions, .hero__system",
+      ".hero__eyebrow, .hero__availability, .hero__intro, .hero__actions",
     );
 
     const intro = gsap.timeline({ defaults: { ease: "power3.out" } });

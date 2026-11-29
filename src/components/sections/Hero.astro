@@ -1,8 +1,8 @@
 ---
 import type { PortfolioContent } from "../../data/portfolio";
 import Button from "../ui/Button.astro";
-import SignalWave from "../ui/SignalWave.astro";
-import SystemCard from "../ui/SystemCard.astro";
+import Portrait from "../ui/Portrait.astro";
+import { heroPortrait } from "../../images/portraits";
 
 interface Props {
   content: PortfolioContent;
@@ -16,7 +16,6 @@ const cvFile = content.contact.cv.href.split("/").pop() ?? "cv.pdf";
   <div class="hero__inner container">
     <div class="hero__identity">
       <p class="hero__eyebrow">
-        <span class="hero__eyebrow-index">01</span>
         <span>{content.hero.role}</span>
         <span class="hero__eyebrow-sep" aria-hidden="true">/</span>
         <span>{content.hero.location}</span>
@@ -33,39 +32,31 @@ const cvFile = content.contact.cv.href.split("/").pop() ?? "cv.pdf";
 
       <div class="hero__actions">
         <Button
-          href="#work"
-          variant="primary"
-          magnetic
-          icon="solar:arrow-right-up-linear"
-        >
-          {content.hero.primaryCta}
-        </Button>
-        <Button
           href={content.contact.cv.href}
-          variant="secondary"
+          variant="primary"
           download
           icon="solar:download-minimalistic-linear"
           event="cv_download"
           locale={content.locale}
           file={cvFile}
           ariaLabel={content.a11y.cvDownloadLabel}
+          magnetic
         >
           {content.hero.secondaryCta}
         </Button>
       </div>
     </div>
 
-    <div class="hero__system">
-      <SystemCard
-        hero={content.hero}
-        locale={content.locale}
-        core={content.stack.core}
+    <div class="hero__portrait">
+      <Portrait
+        image={heroPortrait}
+        alt={content.about.portraitAlt}
+        caption={content.about.portraitCaption}
+        variant="hero"
+        loading="eager"
+        fetchpriority="high"
       />
     </div>
-  </div>
-
-  <div class="hero__wave container">
-    <SignalWave accent="var(--color-signal)" />
   </div>
 </section>
 
@@ -98,10 +89,6 @@ const cvFile = content.contact.cv.href.split("/").pop() ?? "cv.pdf";
     font-size: var(--text-xs);
     letter-spacing: 0.12em;
     text-transform: uppercase;
-  }
-
-  .hero__eyebrow-index {
-    color: var(--color-signal);
   }
 
   .hero__eyebrow-sep {
@@ -159,14 +146,10 @@ const cvFile = content.contact.cv.href.split("/").pop() ?? "cv.pdf";
     margin-top: var(--space-6);
   }
 
-  .hero__system {
+  .hero__portrait {
     width: 100%;
-    max-width: 420px;
+    max-width: 400px;
     justify-self: start;
-  }
-
-  .hero__wave {
-    margin-top: clamp(32px, 6vw, 64px);
   }
 
   @keyframes hero-led {
@@ -184,10 +167,10 @@ const cvFile = content.contact.cv.href.split("/").pop() ?? "cv.pdf";
   @media (min-width: 900px) {
     .hero__inner {
       grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
-      align-items: end;
+      align-items: center;
     }
 
-    .hero__system {
+    .hero__portrait {
       justify-self: end;
     }
   }

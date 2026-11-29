@@ -12,20 +12,22 @@ interface Props {
 
 const { project, image, content } = Astro.props;
 
+const isPrimary = project.tier === "primary";
+
 const widths =
   project.slug === "death-road-protocol"
     ? [360, 723]
-    : project.featured
+    : isPrimary
       ? [640, 960, 1280, 1600, 1920]
       : [480, 720, 960];
 
-const sizes = project.featured
+const sizes = isPrimary
   ? "(min-width: 1280px) 720px, (min-width: 900px) 58vw, 100vw"
   : "(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 100vw";
 ---
 
 <article
-  class:list={["project-card", { "project-card--featured": project.featured }]}
+  class:list={["project-card", { "project-card--primary": isPrimary }]}
   style={`--project-accent: ${project.accent}`}
   data-reveal
 >
@@ -34,29 +36,25 @@ const sizes = project.featured
       image={image}
       alt={project.imageAlt}
       kind={project.frame}
-      caption={project.caption}
       accent={project.accent}
-      figure={project.figure}
-      loading={project.featured ? "eager" : "lazy"}
-      fetchpriority={project.featured ? "high" : "auto"}
+      loading={isPrimary ? "eager" : "lazy"}
+      fetchpriority={isPrimary ? "high" : "auto"}
       sizes={sizes}
       widths={widths}
     />
   </div>
 
   <div class="project-card__body">
-    <div class="project-card__meta">
-      <span class="project-card__type">{project.type}</span>
-      {project.inDevelopment && (
-        <span class="project-card__badge">
-          <span class="project-card__badge-dot" aria-hidden="true"></span>
-          {content.work.inDevelopment}
-        </span>
-      )}
-      {project.featured && (
-        <span class="project-card__featured">{content.work.featuredLabel}</span>
-      )}
-    </div>
+    {
+      project.inDevelopment && (
+        <div class="project-card__meta">
+          <span class="project-card__badge">
+            <span class="project-card__badge-dot" aria-hidden="true" />
+            {content.work.inDevelopment}
+          </span>
+        </div>
+      )
+    }
 
     <h3 class="project-card__title">{project.title}</h3>
     <span class="project-card__accent" aria-hidden="true"></span>
@@ -74,7 +72,7 @@ const sizes = project.featured
       {project.links.map((link) => (
         <Button
           href={link.url}
-          variant="ghost"
+          variant="link"
           external
           externalLabel={content.a11y.externalLink}
           event="outbound_click"
@@ -123,10 +121,6 @@ const sizes = project.featured
     text-transform: uppercase;
   }
 
-  .project-card__type {
-    color: var(--project-accent);
-  }
-
   .project-card__badge {
     display: inline-flex;
     align-items: center;
@@ -149,10 +143,6 @@ const sizes = project.featured
       color-mix(in srgb, var(--project-accent) 18%, transparent);
   }
 
-  .project-card__featured {
-    color: var(--color-signal);
-  }
-
   .project-card__title {
     font-size: var(--text-xl);
     font-weight: 600;
@@ -160,7 +150,7 @@ const sizes = project.featured
     letter-spacing: -0.02em;
   }
 
-  .project-card--featured .project-card__title {
+  .project-card--primary .project-card__title {
     font-size: var(--text-2xl);
     font-weight: 650;
   }
@@ -190,7 +180,7 @@ const sizes = project.featured
   .project-card__links {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-2);
+    gap: var(--space-4);
     margin-top: var(--space-1);
   }
 
@@ -206,14 +196,14 @@ const sizes = project.featured
   }
 
   @media (min-width: 900px) {
-    .project-card--featured {
+    .project-card--primary {
       display: grid;
       grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
       align-items: center;
       gap: clamp(32px, 5vw, 72px);
     }
 
-    .project-card--featured .project-card__body {
+    .project-card--primary .project-card__body {
       padding-block: var(--space-4);
     }
   }

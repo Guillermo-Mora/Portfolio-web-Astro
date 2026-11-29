@@ -22,16 +22,13 @@ export interface ProjectLink {
 export interface ProjectContent {
   slug: ProjectSlug;
   title: string;
-  type: string;
+  tier: "primary" | "secondary";
   description: string;
   stack: string[];
   frame: ProjectFrame;
   accent: string;
   inDevelopment: boolean;
-  featured: boolean;
   imageAlt: string;
-  caption: string;
-  figure: string;
   links: ProjectLink[];
 }
 
@@ -51,7 +48,6 @@ export interface ExperienceEntry {
   location: string;
   summary: string;
   date: string;
-  note?: string;
 }
 
 export interface EducationEntry {
@@ -82,18 +78,7 @@ export interface HeroContent {
   location: string;
   availability: string;
   intro: string;
-  primaryCta: string;
   secondaryCta: string;
-  systemLabel: string;
-  systemCaption: string;
-  roleLabel: string;
-  locationLabel: string;
-  timeLabel: string;
-  statusLabel: string;
-  statusValue: string;
-  coreLabel: string;
-  nowBuildingLabel: string;
-  nowBuildingProject: string;
 }
 
 export interface PortfolioContent {
@@ -113,27 +98,22 @@ export interface PortfolioContent {
     id: string;
     label: string;
     title: string;
-    description: string;
     inDevelopment: string;
-    featuredLabel: string;
-    figureLabel: string;
+    secondaryLabel: string;
     projects: ProjectContent[];
   };
   stack: {
     id: string;
     label: string;
     title: string;
-    description: string;
     coreLabel: string;
     core: CoreTech[];
-    groupsLabel: string;
     groups: StackGroup[];
   };
   experience: {
     id: string;
     label: string;
     title: string;
-    description: string;
     entries: ExperienceEntry[];
   };
   about: {
@@ -165,11 +145,8 @@ export interface PortfolioContent {
     cv: CvContent;
   };
   footer: {
-    timeLabel: string;
     backToTop: string;
     credits: string;
-    builtWith: string;
-    languageLabel: string;
   };
   a11y: {
     externalLink: string;
@@ -203,65 +180,46 @@ export const en: PortfolioContent = {
   htmlLang: "en",
   metadata: {
     title:
-      "Guillermo Mora Mortes — Android Developer in Valencia | Available immediately",
+      "Guillermo Mora Mortes — Native Android Developer in Valencia | Available immediately",
     description:
-      "Guillermo Mora Mortes is an Android developer in Valencia, available immediately for junior roles and internships. Native Android apps built with Kotlin, Jetpack Compose and Room.",
+      "Guillermo Mora Mortes is a native Android developer in Valencia, available immediately for junior roles and internships, working with Kotlin, Jetpack Compose and Room.",
     ogLocale: "en_US",
     ogLocaleAlternate: "es_ES",
-    ogImageAlt: "Guillermo Mora Mortes, Android developer in Valencia",
+    ogImageAlt: "Guillermo Mora Mortes, native Android developer in Valencia",
   },
   navigation: [
-    { id: "work", label: "Work" },
-    { id: "stack", label: "Stack" },
-    { id: "about", label: "About" },
+    { id: "projects", label: "Projects" },
+    { id: "experience", label: "Experience" },
     { id: "contact", label: "Contact" },
   ],
   skipLink: "Skip to content",
   hero: {
     name: "Guillermo Mora Mortes",
-    role: "Android Developer",
+    role: "Native Android Developer",
     location: "Valencia, ES",
     availability: "Available immediately for junior roles and internships",
     intro:
-      "I build native Android apps with Kotlin and Jetpack Compose, focused on useful software people actually use.",
-    primaryCta: "View selected work",
+      "Native Android developer focused on useful software people actually use, working with Kotlin and Jetpack Compose.",
     secondaryCta: "Download CV",
-    systemLabel: "GM.OS",
-    systemCaption: "Personal build system",
-    roleLabel: "Role",
-    locationLabel: "Location",
-    timeLabel: "Valencia time",
-    statusLabel: "Status",
-    statusValue: "Available",
-    coreLabel: "Core stack",
-    nowBuildingLabel: "Now building",
-    nowBuildingProject: "Tennis Umpire",
   },
   work: {
-    id: "work",
-    label: "Selected work",
-    title: "Proof over promises.",
-    description:
-      "Four projects that show how I build: native Android, games and terminal tools.",
+    id: "projects",
+    label: "Selected projects",
+    title: "Selected projects",
     inDevelopment: "In development",
-    featuredLabel: "Featured",
-    figureLabel: "Project",
+    secondaryLabel: "Mini games",
     projects: [
       {
         slug: "tennis-umpire",
         title: "Tennis Umpire",
-        type: "Android app",
+        tier: "primary",
         description:
           "Native Android app for live tennis scoring and match management, with player and results tracking.",
         stack: ["Kotlin", "Jetpack Compose", "Room", "Android"],
         frame: "phone",
         accent: "var(--color-android)",
         inDevelopment: true,
-        featured: true,
         imageAlt: "Tennis Umpire app shown on three Android phones",
-        caption:
-          "Live scoring and match management, built natively for Android.",
-        figure: "01",
         links: [
           {
             label: "GitHub",
@@ -273,17 +231,14 @@ export const en: PortfolioContent = {
       {
         slug: "karate-sharp",
         title: "Karate Sharp",
-        type: "Game",
+        tier: "secondary",
         description:
           "Action-platformer where you control a karate fighter on a mission to rescue the city's heroes.",
         stack: ["Unity", "C#"],
         frame: "game",
         accent: "var(--color-karate)",
         inDevelopment: false,
-        featured: false,
         imageAlt: "Karate Sharp key art",
-        caption: "A Unity action-platformer built in C#.",
-        figure: "02",
         links: [
           {
             label: "GitHub",
@@ -300,18 +255,14 @@ export const en: PortfolioContent = {
       {
         slug: "term-tetris",
         title: "TermTetris",
-        type: "Terminal game",
+        tier: "secondary",
         description:
           "A recreation of the classic Tetris, built in Java with the Lanterna library to render the game entirely in the terminal.",
         stack: ["Java"],
         frame: "terminal",
         accent: "var(--color-term)",
         inDevelopment: false,
-        featured: false,
         imageAlt: "TermTetris running in a terminal window",
-        caption:
-          "Classic Tetris rendered entirely in the terminal with Lanterna.",
-        figure: "03",
         links: [
           {
             label: "GitHub",
@@ -323,17 +274,14 @@ export const en: PortfolioContent = {
       {
         slug: "death-road-protocol",
         title: "Death Road Protocol",
-        type: "Terminal game",
+        tier: "secondary",
         description:
           "Endless arcade racer built in pure Bash without libraries. Dodge traffic, grab power-ups, and survive the escalating speed.",
         stack: ["Bash"],
         frame: "terminal-contained",
         accent: "var(--color-deathroad)",
         inDevelopment: false,
-        featured: false,
         imageAlt: "Death Road Protocol running in a terminal",
-        caption: "An endless Bash racer with no libraries.",
-        figure: "04",
         links: [
           {
             label: "GitHub",
@@ -348,30 +296,16 @@ export const en: PortfolioContent = {
     id: "stack",
     label: "Stack",
     title: "Tools I reach for.",
-    description:
-      "A practical toolkit built through internships, coursework and personal projects.",
     coreLabel: "Core",
     core: sharedCore,
-    groupsLabel: "Also worked with",
     groups: [
       {
-        label: "Android",
-        items: ["Jetpack Compose", "Kotlin Multiplatform", "Room", "Material 3"],
-      },
-      {
         label: "Backend & data",
-        items: [
-          "Ktor",
-          "Exposed",
-          "Spring Boot",
-          "PostgreSQL",
-          "MySQL",
-          "SQL Server",
-        ],
+        items: ["Exposed", "Spring Boot", "MySQL", "SQL Server"],
       },
       {
         label: "Languages",
-        items: ["Kotlin", "Java", "SQL", "Bash", "HTML/CSS"],
+        items: ["Java", "SQL", "Bash", "HTML/CSS"],
       },
       {
         label: "Tools",
@@ -387,19 +321,24 @@ export const en: PortfolioContent = {
       },
       {
         label: "AI-assisted workflow",
-        items: ["SDD", "Claude", "DeepSeek"],
+        items: [
+          "Local Ollama",
+          "OpenCode",
+          "Qwen Coder",
+          "Claude Code",
+          "SDD",
+          "DeepSeek",
+        ],
       },
     ],
   },
   experience: {
     id: "experience",
     label: "Experience",
-    title: "Where I have worked.",
-    description:
-      "Three internships across Android, full-stack development and technical support.",
+    title: "Work experience",
     entries: [
       {
-        role: "Full-Stack Development [Internship]",
+        role: "Full-Stack Developer Intern",
         company: "UPV",
         location: "Valencia, Spain",
         summary:
@@ -407,16 +346,15 @@ export const en: PortfolioContent = {
         date: "April – June 2026",
       },
       {
-        role: "Software Development & Business Intelligence [Internship]",
+        role: "Software Development & BI Intern",
         company: "Ahora Software",
         location: "Valencia, Spain",
         summary:
           "Worked with BI tools, databases and frontend, and built low-code applications.",
-        date: "May 2025 · 1 month",
-        note: "One-month intensive internship",
+        date: "May 2025",
       },
       {
-        role: "Web Development & Technical Support [Internship]",
+        role: "Web Development & Technical Support Intern",
         company: "Doctor Phone",
         location: "Valencia, Spain",
         summary:
@@ -432,7 +370,7 @@ export const en: PortfolioContent = {
     description:
       "The person behind the projects, the languages I speak and the studies behind the work.",
     bio: [
-      "I'm Guillermo Mora Mortes, an Android developer based in Valencia. I build native Android apps with Kotlin and Jetpack Compose, focusing on useful software that people actually use.",
+      "I'm Guillermo Mora Mortes, a native Android developer based in Valencia. I work with Kotlin and Jetpack Compose, focusing on useful software that people actually use.",
       "Creative by nature and a Linux and self-hosting enthusiast, I like to understand how things work before making them my own.",
     ],
     portraitAlt: "Portrait of Guillermo Mora Mortes",
@@ -448,7 +386,7 @@ export const en: PortfolioContent = {
         place: "IES Serpis",
         location: "Valencia, Spain",
         date: "2024 – 2026",
-        grade: "8.94/10 · Distinction",
+        grade: "8.94/10 · Highest honours (top of class)",
       },
       {
         title: "Technician in Microcomputer Systems and Networks (SMR)",
@@ -501,11 +439,8 @@ export const en: PortfolioContent = {
     },
   },
   footer: {
-    timeLabel: "Valencia time",
     backToTop: "Back to top",
     credits: "© 2026 Guillermo Mora Mortes",
-    builtWith: "Built with Astro",
-    languageLabel: "Language",
   },
   a11y: {
     externalLink: "opens in a new tab",
@@ -530,65 +465,46 @@ export const es: PortfolioContent = {
   htmlLang: "es",
   metadata: {
     title:
-      "Guillermo Mora Mortes — Desarrollador Android en Valencia | Disponible inmediatamente",
+      "Guillermo Mora Mortes — Desarrollador Android nativo en Valencia | Disponible inmediatamente",
     description:
-      "Guillermo Mora Mortes es desarrollador Android en Valencia y está disponible inmediatamente para puestos junior y prácticas. Aplicaciones Android nativas con Kotlin, Jetpack Compose y Room.",
+      "Guillermo Mora Mortes es desarrollador Android nativo en Valencia y está disponible inmediatamente para puestos junior y prácticas. Trabaja con Kotlin, Jetpack Compose y Room.",
     ogLocale: "es_ES",
     ogLocaleAlternate: "en_US",
-    ogImageAlt: "Guillermo Mora Mortes, desarrollador Android en Valencia",
+    ogImageAlt: "Guillermo Mora Mortes, desarrollador Android nativo en Valencia",
   },
   navigation: [
-    { id: "work", label: "Trabajo" },
-    { id: "stack", label: "Stack" },
-    { id: "about", label: "Sobre mí" },
+    { id: "projects", label: "Proyectos" },
+    { id: "experience", label: "Experiencia" },
     { id: "contact", label: "Contacto" },
   ],
   skipLink: "Saltar al contenido",
   hero: {
     name: "Guillermo Mora Mortes",
-    role: "Desarrollador Android",
+    role: "Desarrollador Android nativo",
     location: "Valencia, ES",
     availability: "Disponible inmediatamente para puestos junior y prácticas",
     intro:
-      "Creo aplicaciones Android nativas con Kotlin y Jetpack Compose, centrado en software útil que la gente realmente use.",
-    primaryCta: "Ver trabajo seleccionado",
+      "Desarrollador Android nativo centrado en software útil que la gente realmente use, trabajando con Kotlin y Jetpack Compose.",
     secondaryCta: "Descargar CV",
-    systemLabel: "GM.OS",
-    systemCaption: "Sistema de trabajo personal",
-    roleLabel: "Rol",
-    locationLabel: "Ubicación",
-    timeLabel: "Hora en Valencia",
-    statusLabel: "Estado",
-    statusValue: "Disponible",
-    coreLabel: "Stack principal",
-    nowBuildingLabel: "Ahora construyendo",
-    nowBuildingProject: "Tennis Umpire",
   },
   work: {
-    id: "work",
-    label: "Trabajo seleccionado",
-    title: "Hechos, no promesas.",
-    description:
-      "Cuatro proyectos que muestran cómo construyo: Android nativo, juegos y herramientas de terminal.",
+    id: "projects",
+    label: "Proyectos seleccionados",
+    title: "Proyectos seleccionados",
     inDevelopment: "En desarrollo",
-    featuredLabel: "Destacado",
-    figureLabel: "Proyecto",
+    secondaryLabel: "Minijuegos",
     projects: [
       {
         slug: "tennis-umpire",
         title: "Tennis Umpire",
-        type: "Aplicación Android",
+        tier: "primary",
         description:
           "Aplicación Android nativa para llevar marcadores de tenis en vivo, gestión de partidos, seguimiento de jugadores y resultados.",
         stack: ["Kotlin", "Jetpack Compose", "Room", "Android"],
         frame: "phone",
         accent: "var(--color-android)",
         inDevelopment: true,
-        featured: true,
         imageAlt: "Aplicación Tennis Umpire mostrada en tres teléfonos Android",
-        caption:
-          "Marcador en vivo y gestión de partidos, desarrollado de forma nativa para Android.",
-        figure: "01",
         links: [
           {
             label: "GitHub",
@@ -600,17 +516,14 @@ export const es: PortfolioContent = {
       {
         slug: "karate-sharp",
         title: "Karate Sharp",
-        type: "Juego",
+        tier: "secondary",
         description:
           "Juego de acción y plataformas en el que controlas a un luchador de kárate en una misión para rescatar a los héroes de la ciudad.",
         stack: ["Unity", "C#"],
         frame: "game",
         accent: "var(--color-karate)",
         inDevelopment: false,
-        featured: false,
         imageAlt: "Ilustración de Karate Sharp",
-        caption: "Un juego de acción y plataformas hecho con Unity y C#.",
-        figure: "02",
         links: [
           {
             label: "GitHub",
@@ -627,18 +540,14 @@ export const es: PortfolioContent = {
       {
         slug: "term-tetris",
         title: "TermTetris",
-        type: "Juego de terminal",
+        tier: "secondary",
         description:
           "Recreación del clásico Tetris, creada en Java usando la librería Lanterna para renderizar el juego completamente en la terminal.",
         stack: ["Java"],
         frame: "terminal",
         accent: "var(--color-term)",
         inDevelopment: false,
-        featured: false,
         imageAlt: "TermTetris ejecutándose en una ventana de terminal",
-        caption:
-          "El Tetris clásico renderizado por completo en la terminal con Lanterna.",
-        figure: "03",
         links: [
           {
             label: "GitHub",
@@ -650,17 +559,14 @@ export const es: PortfolioContent = {
       {
         slug: "death-road-protocol",
         title: "Death Road Protocol",
-        type: "Juego de terminal",
+        tier: "secondary",
         description:
           "Juego arcade de conducción infinito desarrollado en Bash puro y sin librerías. Esquiva el tráfico, recoge power-ups y sobrevive a medida que la velocidad aumenta.",
         stack: ["Bash"],
         frame: "terminal-contained",
         accent: "var(--color-deathroad)",
         inDevelopment: false,
-        featured: false,
         imageAlt: "Death Road Protocol ejecutándose en una terminal",
-        caption: "Un juego de conducción infinito en Bash sin librerías.",
-        figure: "04",
         links: [
           {
             label: "GitHub",
@@ -675,30 +581,16 @@ export const es: PortfolioContent = {
     id: "stack",
     label: "Stack",
     title: "Herramientas que uso.",
-    description:
-      "Un conjunto de herramientas prácticas construido entre prácticas, estudios y proyectos personales.",
     coreLabel: "Principal",
     core: sharedCore,
-    groupsLabel: "También he trabajado con",
     groups: [
       {
-        label: "Android",
-        items: ["Jetpack Compose", "Kotlin Multiplatform", "Room", "Material 3"],
-      },
-      {
         label: "Backend y datos",
-        items: [
-          "Ktor",
-          "Exposed",
-          "Spring Boot",
-          "PostgreSQL",
-          "MySQL",
-          "SQL Server",
-        ],
+        items: ["Exposed", "Spring Boot", "MySQL", "SQL Server"],
       },
       {
         label: "Lenguajes",
-        items: ["Kotlin", "Java", "SQL", "Bash", "HTML/CSS"],
+        items: ["Java", "SQL", "Bash", "HTML/CSS"],
       },
       {
         label: "Herramientas",
@@ -714,19 +606,24 @@ export const es: PortfolioContent = {
       },
       {
         label: "Flujo asistido por IA",
-        items: ["SDD", "Claude", "DeepSeek"],
+        items: [
+          "Local Ollama",
+          "OpenCode",
+          "Qwen Coder",
+          "Claude Code",
+          "SDD",
+          "DeepSeek",
+        ],
       },
     ],
   },
   experience: {
     id: "experience",
     label: "Experiencia",
-    title: "Dónde he trabajado.",
-    description:
-      "Tres prácticas en Android, desarrollo full-stack y soporte técnico.",
+    title: "Experiencia laboral",
     entries: [
       {
-        role: "Desarrollo Full-Stack [Prácticas]",
+        role: "Desarrollador Full-Stack en prácticas",
         company: "UPV",
         location: "Valencia, España",
         summary:
@@ -734,16 +631,15 @@ export const es: PortfolioContent = {
         date: "Abril – Junio 2026",
       },
       {
-        role: "Desarrollo de Software y Business Intelligence [Prácticas]",
+        role: "Desarrollo de Software y BI en prácticas",
         company: "Ahora Software",
         location: "Valencia, España",
         summary:
           "Trabajé con herramientas de BI, bases de datos y frontend, y construí aplicaciones low-code.",
-        date: "Mayo 2025 · 1 mes",
-        note: "Prácticas intensivas de un mes",
+        date: "Mayo 2025",
       },
       {
-        role: "Desarrollo Web y Soporte Técnico [Prácticas]",
+        role: "Desarrollo Web y Soporte Técnico en prácticas",
         company: "Doctor Phone",
         location: "Valencia, España",
         summary:
@@ -759,7 +655,7 @@ export const es: PortfolioContent = {
     description:
       "La persona detrás de los proyectos, los idiomas que hablo y los estudios que hay detrás del trabajo.",
     bio: [
-      "Soy Guillermo Mora Mortes, desarrollador Android en Valencia. Creo aplicaciones Android nativas con Kotlin y Jetpack Compose, centrado en software útil que la gente realmente use.",
+      "Soy Guillermo Mora Mortes, desarrollador Android nativo en Valencia. Trabajo con Kotlin y Jetpack Compose, centrado en software útil que la gente realmente use.",
       "Creativo por naturaleza y entusiasta de Linux y del self-hosting, me gusta entender cómo funcionan las cosas antes de hacerlas mías.",
     ],
     portraitAlt: "Retrato de Guillermo Mora Mortes",
@@ -775,7 +671,7 @@ export const es: PortfolioContent = {
         place: "IES Serpis",
         location: "Valencia, España",
         date: "2024 – 2026",
-        grade: "8,94/10 · Distinción",
+        grade: "8,94/10 · Matrícula de honor (mejor media de la promoción)",
       },
       {
         title: "Técnico en Sistemas Microinformáticos y Redes (SMR)",
@@ -828,11 +724,8 @@ export const es: PortfolioContent = {
     },
   },
   footer: {
-    timeLabel: "Hora en Valencia",
     backToTop: "Volver arriba",
     credits: "© 2026 Guillermo Mora Mortes",
-    builtWith: "Hecho con Astro",
-    languageLabel: "Idioma",
   },
   a11y: {
     externalLink: "se abre en una pestaña nueva",

@@ -3,7 +3,7 @@ import { Icon } from "astro-icon/components";
 
 interface Props {
   href: string;
-  variant?: "primary" | "secondary" | "ghost";
+  variant?: "primary" | "secondary" | "ghost" | "link";
   external?: boolean;
   download?: boolean;
   icon?: string;
@@ -129,6 +129,28 @@ const {
   .button--ghost:focus-visible {
     border-color: var(--color-signal);
     color: var(--color-signal);
+  }
+
+  .button--link {
+    min-height: 44px;
+    padding: var(--space-1) 0;
+    border: 0;
+    border-radius: 0;
+    background-color: transparent;
+    color: var(--color-signal);
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.28em;
+    transition:
+      color var(--duration-fast) var(--ease-out),
+      text-decoration-color var(--duration-fast) var(--ease-out);
+  }
+
+  .button--link:hover,
+  .button--link:focus-visible {
+    color: var(--color-signal);
+    text-decoration-color: currentColor;
   }
 
   .button :global(svg) {

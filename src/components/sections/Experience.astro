@@ -1,6 +1,5 @@
 ---
 import type { PortfolioContent } from "../../data/portfolio";
-import SectionLabel from "../ui/SectionLabel.astro";
 
 interface Props {
   content: PortfolioContent;
@@ -15,13 +14,10 @@ const { content } = Astro.props;
   aria-labelledby="experience-title"
 >
   <div class="container">
-    <SectionLabel index="04" label={content.experience.label} />
-
     <div class="experience__head">
       <h2 id="experience-title" class="section-heading" data-split>
         {content.experience.title}
       </h2>
-      <p class="section-lede">{content.experience.description}</p>
     </div>
 
     <ol class="experience__timeline">
@@ -30,7 +26,6 @@ const { content } = Astro.props;
           <li class="experience__entry" data-reveal>
             <div class="experience__date">
               <span>{entry.date}</span>
-              {entry.note && <span class="experience__note">{entry.note}</span>}
             </div>
             <div class="experience__body">
               <h3 class="experience__role">{entry.role}</h3>
@@ -82,15 +77,6 @@ const { content } = Astro.props;
     font-family: var(--font-mono);
     font-size: var(--text-xs);
     letter-spacing: 0.04em;
-  }
-
-  .experience__note {
-    width: fit-content;
-    padding: 1px var(--space-2);
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius-pill);
-    color: var(--color-text-muted);
-    letter-spacing: 0;
   }
 
   .experience__body {

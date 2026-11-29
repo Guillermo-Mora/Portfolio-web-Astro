@@ -1,6 +1,5 @@
 ---
 import type { PortfolioContent } from "../../data/portfolio";
-import SectionLabel from "../ui/SectionLabel.astro";
 import Button from "../ui/Button.astro";
 import { Icon } from "astro-icon/components";
 
@@ -22,8 +21,6 @@ const emailDomain = emailParts.slice(1).join("@");
 >
   <span id="connect" class="anchor-alias" aria-hidden="true"></span>
   <div class="container">
-    <SectionLabel index="06" label={content.contact.label} />
-
     <div class="contact__grid">
       <div class="contact__lead">
         <h2 id="contact-title" class="contact__title" data-split>

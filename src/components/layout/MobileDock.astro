@@ -1,37 +1,25 @@
 ---
 import type { PortfolioContent } from "../../data/portfolio";
-import LanguageToggle from "../ui/LanguageToggle.astro";
 
 interface Props {
   content: PortfolioContent;
 }
 
 const { content } = Astro.props;
-const items = content.navigation.slice(0, 4);
+const items = content.navigation;
 ---
 
 <nav class="mobile-dock" aria-label={content.a11y.mobileNavigation}>
   <ul class="mobile-dock__list">
     {
-      items.map((item, index) => (
+      items.map((item) => (
         <li>
           <a href={`#${item.id}`} data-nav-link>
-            <span class="mobile-dock__index" aria-hidden="true">
-              {String(index + 1).padStart(2, "0")}
-            </span>
             <span class="mobile-dock__label">{item.label}</span>
           </a>
         </li>
       ))
     }
-    <li class="mobile-dock__language">
-      <LanguageToggle
-        locale={content.locale}
-        label={content.a11y.languageToggle}
-        currentLabel={content.a11y.currentLanguage}
-        compact
-      />
-    </li>
   </ul>
 </nav>
 
@@ -51,7 +39,7 @@ const items = content.navigation.slice(0, 4);
 
   .mobile-dock__list {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     align-items: center;
     gap: var(--space-1);
     list-style: none;
@@ -81,21 +69,11 @@ const items = content.navigation.slice(0, 4);
     color: var(--color-text);
   }
 
-  .mobile-dock__index {
-    color: var(--color-signal);
-    font-size: 0.5625rem;
-    letter-spacing: 0.1em;
-  }
-
   .mobile-dock__label {
-    font-size: 0.6rem;
+    font-size: 0.65rem;
     letter-spacing: 0.02em;
     line-height: 1.1;
     white-space: nowrap;
-  }
-
-  .mobile-dock__language {
-    padding-left: var(--space-1);
   }
 
   @media (max-width: 899px) {

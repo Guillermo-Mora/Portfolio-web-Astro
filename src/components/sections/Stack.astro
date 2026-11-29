@@ -1,6 +1,5 @@
 ---
 import type { PortfolioContent } from "../../data/portfolio";
-import SectionLabel from "../ui/SectionLabel.astro";
 import { Icon } from "astro-icon/components";
 
 interface Props {
@@ -16,13 +15,10 @@ const { content } = Astro.props;
   aria-labelledby="stack-title"
 >
   <div class="container">
-    <SectionLabel index="03" label={content.stack.label} />
-
     <div class="stack__head">
       <h2 id="stack-title" class="section-heading" data-split>
         {content.stack.title}
       </h2>
-      <p class="section-lede">{content.stack.description}</p>
     </div>
 
     <div class="stack__core" data-reveal>
@@ -42,12 +38,11 @@ const { content } = Astro.props;
     </div>
 
     <div class="stack__groups" data-reveal>
-      <h3 class="stack__groups-label">{content.stack.groupsLabel}</h3>
       <div class="stack__group-grid">
         {
           content.stack.groups.map((group) => (
             <div class="stack__group">
-              <h4 class="stack__group-label">{group.label}</h4>
+              <h3 class="stack__group-label">{group.label}</h3>
               <ul class="tag-list">
                 {group.items.map((item) => (
                   <li>
@@ -88,8 +83,7 @@ const { content } = Astro.props;
       var(--color-surface);
   }
 
-  .stack__core-label,
-  .stack__groups-label {
+  .stack__core-label {
     color: var(--color-text-muted);
     font-family: var(--font-mono);
     font-size: var(--text-xs);
@@ -136,7 +130,6 @@ const { content } = Astro.props;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-6) var(--gutter);
-    margin-top: var(--space-5);
   }
 
   .stack__group {
