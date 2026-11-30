@@ -6,7 +6,7 @@ export type ProjectSlug =
   | "term-tetris"
   | "death-road-protocol";
 
-export type ProjectFrame = "phone" | "game" | "terminal" | "terminal-contained";
+export type ProjectFrame = "phone" | "game" | "terminal";
 
 export interface NavItem {
   id: string;
@@ -26,10 +26,28 @@ export interface ProjectContent {
   description: string;
   stack: string[];
   frame: ProjectFrame;
-  accent: string;
+  seed: string;
   inDevelopment: boolean;
   imageAlt: string;
   links: ProjectLink[];
+}
+
+export interface ThemeContent {
+  paletteLabel: string;
+  personalName: string;
+  personalSeed: string;
+  usePalette: string;
+  activeLabel: string;
+  statusApplied: string;
+  themeToggle: string;
+  toLight: string;
+  toDark: string;
+}
+
+export interface SeedOption {
+  id: string;
+  label: string;
+  seed: string;
 }
 
 export interface CoreTech {
@@ -69,21 +87,21 @@ export interface ContactLink {
 export interface CvContent {
   label: string;
   href: string;
-  description: string;
 }
 
 export interface HeroContent {
   name: string;
-  role: string;
   location: string;
   availability: string;
   intro: string;
+  primaryCta: string;
   secondaryCta: string;
 }
 
 export interface PortfolioContent {
   locale: Locale;
   htmlLang: string;
+  role: string;
   metadata: {
     title: string;
     description: string;
@@ -96,7 +114,6 @@ export interface PortfolioContent {
   hero: HeroContent;
   work: {
     id: string;
-    label: string;
     title: string;
     inDevelopment: string;
     secondaryLabel: string;
@@ -104,7 +121,6 @@ export interface PortfolioContent {
   };
   stack: {
     id: string;
-    label: string;
     title: string;
     coreLabel: string;
     core: CoreTech[];
@@ -112,18 +128,14 @@ export interface PortfolioContent {
   };
   experience: {
     id: string;
-    label: string;
     title: string;
     entries: ExperienceEntry[];
   };
   about: {
     id: string;
-    label: string;
     title: string;
-    description: string;
     bio: string[];
     portraitAlt: string;
-    portraitCaption: string;
     languagesLabel: string;
     languages: string[];
     educationLabel: string;
@@ -132,18 +144,17 @@ export interface PortfolioContent {
   };
   contact: {
     id: string;
-    label: string;
     title: string;
-    description: string;
     email: string;
     emailLabel: string;
+    linksLabel: string;
     emailCopyLabel: string;
     emailCopiedLabel: string;
     emailCopyErrorLabel: string;
-    linksLabel: string;
     links: ContactLink[];
     cv: CvContent;
   };
+  theme: ThemeContent;
   footer: {
     backToTop: string;
     credits: string;
@@ -178,6 +189,7 @@ const sharedCore: CoreTech[] = [
 export const en: PortfolioContent = {
   locale: "en",
   htmlLang: "en",
+  role: "Native Android developer",
   metadata: {
     title:
       "Guillermo Mora Mortes — Native Android Developer in Valencia | Available immediately",
@@ -195,17 +207,16 @@ export const en: PortfolioContent = {
   skipLink: "Skip to content",
   hero: {
     name: "Guillermo Mora Mortes",
-    role: "Native Android Developer",
-    location: "Valencia, ES",
-    availability: "Available immediately for junior roles and internships",
+    location: "Valencia, SPAIN",
+    availability: "Available for junior roles and internships",
     intro:
-      "Native Android developer focused on useful software people actually use, working with Kotlin and Jetpack Compose.",
+      "Native Android developer focused on building useful software people actually use.",
+    primaryCta: "View projects",
     secondaryCta: "Download CV",
   },
   work: {
     id: "projects",
-    label: "Selected projects",
-    title: "Selected projects",
+    title: "Projects",
     inDevelopment: "In development",
     secondaryLabel: "Mini games",
     projects: [
@@ -217,7 +228,7 @@ export const en: PortfolioContent = {
           "Native Android app for live tennis scoring and match management, with player and results tracking.",
         stack: ["Kotlin", "Jetpack Compose", "Room", "Android"],
         frame: "phone",
-        accent: "var(--color-android)",
+        seed: "#6b8e4e",
         inDevelopment: true,
         imageAlt: "Tennis Umpire app shown on three Android phones",
         links: [
@@ -236,7 +247,7 @@ export const en: PortfolioContent = {
           "Action-platformer where you control a karate fighter on a mission to rescue the city's heroes.",
         stack: ["Unity", "C#"],
         frame: "game",
-        accent: "var(--color-karate)",
+        seed: "#d14b36",
         inDevelopment: false,
         imageAlt: "Karate Sharp key art",
         links: [
@@ -260,7 +271,7 @@ export const en: PortfolioContent = {
           "A recreation of the classic Tetris, built in Java with the Lanterna library to render the game entirely in the terminal.",
         stack: ["Java"],
         frame: "terminal",
-        accent: "var(--color-term)",
+        seed: "#9a7b3f",
         inDevelopment: false,
         imageAlt: "TermTetris running in a terminal window",
         links: [
@@ -278,8 +289,8 @@ export const en: PortfolioContent = {
         description:
           "Endless arcade racer built in pure Bash without libraries. Dodge traffic, grab power-ups, and survive the escalating speed.",
         stack: ["Bash"],
-        frame: "terminal-contained",
-        accent: "var(--color-deathroad)",
+        frame: "terminal",
+        seed: "#2e6e7a",
         inDevelopment: false,
         imageAlt: "Death Road Protocol running in a terminal",
         links: [
@@ -294,9 +305,8 @@ export const en: PortfolioContent = {
   },
   stack: {
     id: "stack",
-    label: "Stack",
-    title: "Tools I reach for.",
-    coreLabel: "Core",
+    title: "Stack",
+    coreLabel: "",
     core: sharedCore,
     groups: [
       {
@@ -322,19 +332,19 @@ export const en: PortfolioContent = {
       {
         label: "AI-assisted workflow",
         items: [
-          "Local Ollama",
-          "OpenCode",
-          "Qwen Coder",
           "Claude Code",
-          "SDD",
+          "OpenCode",
+          "Local Ollama",
+          "Spec Driven Development",
+          "OpenSpec",
           "DeepSeek",
+          "Claude"
         ],
       },
     ],
   },
   experience: {
     id: "experience",
-    label: "Experience",
     title: "Work experience",
     entries: [
       {
@@ -365,31 +375,26 @@ export const en: PortfolioContent = {
   },
   about: {
     id: "about",
-    label: "About",
-    title: "Android native, curious by default.",
-    description:
-      "The person behind the projects, the languages I speak and the studies behind the work.",
+    title: "Android native, curious by default",
     bio: [
-      "I'm Guillermo Mora Mortes, a native Android developer based in Valencia. I work with Kotlin and Jetpack Compose, focusing on useful software that people actually use.",
-      "Creative by nature and a Linux and self-hosting enthusiast, I like to understand how things work before making them my own.",
+      "Creative and a Linux and self-hosting enthusiast.",
     ],
     portraitAlt: "Portrait of Guillermo Mora Mortes",
-    portraitCaption: "Guillermo Mora Mortes, Valencia",
     languagesLabel: "Spoken languages",
-    languages: ["Spanish — native", "Catalan — native", "English — advanced"],
+    languages: ["Spanish — native", "Catalan — native", "English — C1 advanced"],
     educationLabel: "Education",
     educationId: "education",
     education: [
       {
         title:
-          "Higher Technician in Multi-platform Applications Development (DAM)",
+          "Higher Technician in Multi-platform Applications Development",
         place: "IES Serpis",
         location: "Valencia, Spain",
         date: "2024 – 2026",
-        grade: "8.94/10 · Highest honours (top of class)",
+        grade: "8.94/10 · Distinction",
       },
       {
-        title: "Technician in Microcomputer Systems and Networks (SMR)",
+        title: "Technician in Microcomputer Systems and Networks",
         place: "IES Serpis",
         location: "Valencia, Spain",
         date: "2022 – 2024",
@@ -406,16 +411,13 @@ export const en: PortfolioContent = {
   },
   contact: {
     id: "contact",
-    label: "Contact",
     title: "Let's build something useful.",
-    description:
-      "Open to junior Android roles and internships in Valencia or remote.",
     email: "guillermomora@tutamail.com",
     emailLabel: "Email",
+    linksLabel: "Elsewhere",
     emailCopyLabel: "Copy email",
     emailCopiedLabel: "Email copied",
     emailCopyErrorLabel: "Could not copy. Select the address instead.",
-    linksLabel: "Profiles",
     links: [
       {
         id: "github",
@@ -435,8 +437,18 @@ export const en: PortfolioContent = {
     cv: {
       label: "Download CV",
       href: "/cv/CV_GuillermoMoraMortes_en.pdf",
-      description: "PDF · English",
     },
+  },
+  theme: {
+    paletteLabel: "Palette",
+    personalName: "Portrait",
+    personalSeed: "#4a5e82",
+    usePalette: "Use this palette",
+    activeLabel: "Active palette",
+    statusApplied: "palette applied",
+    themeToggle: "Theme",
+    toLight: "Switch to light theme",
+    toDark: "Switch to dark theme",
   },
   footer: {
     backToTop: "Back to top",
@@ -463,6 +475,7 @@ export const en: PortfolioContent = {
 export const es: PortfolioContent = {
   locale: "es",
   htmlLang: "es",
+  role: "Desarrollador Android nativo",
   metadata: {
     title:
       "Guillermo Mora Mortes — Desarrollador Android nativo en Valencia | Disponible inmediatamente",
@@ -480,17 +493,16 @@ export const es: PortfolioContent = {
   skipLink: "Saltar al contenido",
   hero: {
     name: "Guillermo Mora Mortes",
-    role: "Desarrollador Android nativo",
-    location: "Valencia, ES",
-    availability: "Disponible inmediatamente para puestos junior y prácticas",
+    location: "Valencia, ESPAÑA",
+    availability: "Disponible para puestos junior y prácticas",
     intro:
-      "Desarrollador Android nativo centrado en software útil que la gente realmente use, trabajando con Kotlin y Jetpack Compose.",
+      "Desarrollador Android nativo centrado en crear software útil que la gente realmente use.",
+    primaryCta: "Ver proyectos",
     secondaryCta: "Descargar CV",
   },
   work: {
     id: "projects",
-    label: "Proyectos seleccionados",
-    title: "Proyectos seleccionados",
+    title: "Proyectos",
     inDevelopment: "En desarrollo",
     secondaryLabel: "Minijuegos",
     projects: [
@@ -502,7 +514,7 @@ export const es: PortfolioContent = {
           "Aplicación Android nativa para llevar marcadores de tenis en vivo, gestión de partidos, seguimiento de jugadores y resultados.",
         stack: ["Kotlin", "Jetpack Compose", "Room", "Android"],
         frame: "phone",
-        accent: "var(--color-android)",
+        seed: "#6b8e4e",
         inDevelopment: true,
         imageAlt: "Aplicación Tennis Umpire mostrada en tres teléfonos Android",
         links: [
@@ -521,7 +533,7 @@ export const es: PortfolioContent = {
           "Juego de acción y plataformas en el que controlas a un luchador de kárate en una misión para rescatar a los héroes de la ciudad.",
         stack: ["Unity", "C#"],
         frame: "game",
-        accent: "var(--color-karate)",
+        seed: "#d14b36",
         inDevelopment: false,
         imageAlt: "Ilustración de Karate Sharp",
         links: [
@@ -545,7 +557,7 @@ export const es: PortfolioContent = {
           "Recreación del clásico Tetris, creada en Java usando la librería Lanterna para renderizar el juego completamente en la terminal.",
         stack: ["Java"],
         frame: "terminal",
-        accent: "var(--color-term)",
+        seed: "#9a7b3f",
         inDevelopment: false,
         imageAlt: "TermTetris ejecutándose en una ventana de terminal",
         links: [
@@ -563,8 +575,8 @@ export const es: PortfolioContent = {
         description:
           "Juego arcade de conducción infinito desarrollado en Bash puro y sin librerías. Esquiva el tráfico, recoge power-ups y sobrevive a medida que la velocidad aumenta.",
         stack: ["Bash"],
-        frame: "terminal-contained",
-        accent: "var(--color-deathroad)",
+        frame: "terminal",
+        seed: "#2e6e7a",
         inDevelopment: false,
         imageAlt: "Death Road Protocol ejecutándose en una terminal",
         links: [
@@ -579,9 +591,8 @@ export const es: PortfolioContent = {
   },
   stack: {
     id: "stack",
-    label: "Stack",
-    title: "Herramientas que uso.",
-    coreLabel: "Principal",
+    title: "Stack",
+    coreLabel: "",
     core: sharedCore,
     groups: [
       {
@@ -607,19 +618,19 @@ export const es: PortfolioContent = {
       {
         label: "Flujo asistido por IA",
         items: [
-          "Local Ollama",
+           "Claude Code",
           "OpenCode",
-          "Qwen Coder",
-          "Claude Code",
-          "SDD",
+          "Local Ollama",
+          "Spec Driven Development",
+          "OpenSpec",
           "DeepSeek",
+          "Claude"
         ],
       },
     ],
   },
   experience: {
     id: "experience",
-    label: "Experiencia",
     title: "Experiencia laboral",
     entries: [
       {
@@ -650,31 +661,26 @@ export const es: PortfolioContent = {
   },
   about: {
     id: "about",
-    label: "Sobre mí",
-    title: "Android nativo, curioso por defecto.",
-    description:
-      "La persona detrás de los proyectos, los idiomas que hablo y los estudios que hay detrás del trabajo.",
+    title: "Android nativo, curioso por defecto",
     bio: [
-      "Soy Guillermo Mora Mortes, desarrollador Android nativo en Valencia. Trabajo con Kotlin y Jetpack Compose, centrado en software útil que la gente realmente use.",
-      "Creativo por naturaleza y entusiasta de Linux y del self-hosting, me gusta entender cómo funcionan las cosas antes de hacerlas mías.",
+      "Creativo y entusiasta de Linux y del self-hosting.",
     ],
     portraitAlt: "Retrato de Guillermo Mora Mortes",
-    portraitCaption: "Guillermo Mora Mortes, Valencia",
     languagesLabel: "Idiomas",
-    languages: ["Español — nativo", "Catalán — nativo", "Inglés — avanzado"],
+    languages: ["Español — nativo", "Catalán — nativo", "Inglés — C1 avanzado"],
     educationLabel: "Formación",
     educationId: "education",
     education: [
       {
         title:
-          "Técnico Superior en Desarrollo de Aplicaciones Multiplataforma (DAM)",
+          "Técnico Superior en Desarrollo de Aplicaciones Multiplataforma",
         place: "IES Serpis",
         location: "Valencia, España",
         date: "2024 – 2026",
-        grade: "8,94/10 · Matrícula de honor (mejor media de la promoción)",
+        grade: "8,94/10 · Matrícula de honor",
       },
       {
-        title: "Técnico en Sistemas Microinformáticos y Redes (SMR)",
+        title: "Técnico en Sistemas Microinformáticos y Redes",
         place: "IES Serpis",
         location: "Valencia, España",
         date: "2022 – 2024",
@@ -691,16 +697,13 @@ export const es: PortfolioContent = {
   },
   contact: {
     id: "contact",
-    label: "Contacto",
     title: "Construyamos algo útil.",
-    description:
-      "Abierto a puestos junior de Android y prácticas en Valencia o en remoto.",
     email: "guillermomora@tutamail.com",
     emailLabel: "Correo",
+    linksLabel: "Enlaces",
     emailCopyLabel: "Copiar correo",
     emailCopiedLabel: "Correo copiado",
     emailCopyErrorLabel: "No se pudo copiar. Selecciona la dirección.",
-    linksLabel: "Perfiles",
     links: [
       {
         id: "github",
@@ -720,8 +723,18 @@ export const es: PortfolioContent = {
     cv: {
       label: "Descargar CV",
       href: "/cv/CV_GuillermoMoraMortes_es.pdf",
-      description: "PDF · Español",
     },
+  },
+  theme: {
+    paletteLabel: "Paleta",
+    personalName: "Retrato",
+    personalSeed: "#4a5e82",
+    usePalette: "Usar esta paleta",
+    activeLabel: "Paleta activa",
+    statusApplied: "paleta aplicada",
+    themeToggle: "Tema",
+    toLight: "Cambiar al tema claro",
+    toDark: "Cambiar al tema oscuro",
   },
   footer: {
     backToTop: "Volver arriba",
@@ -744,3 +757,18 @@ export const es: PortfolioContent = {
     experienceHeading: "Experiencia",
   },
 };
+
+export function seedOptions(content: PortfolioContent): SeedOption[] {
+  return [
+    {
+      id: "personal",
+      label: content.theme.personalName,
+      seed: content.theme.personalSeed,
+    },
+    ...content.work.projects.map((project) => ({
+      id: project.slug,
+      label: project.title,
+      seed: project.seed,
+    })),
+  ];
+}

@@ -1,0 +1,76 @@
+---
+import { Icon } from "astro-icon/components";
+
+interface Props {
+  label: string;
+  toLight: string;
+  toDark: string;
+}
+
+const { label, toLight, toDark } = Astro.props;
+---
+
+<button
+  type="button"
+  class="theme-toggle"
+  data-theme-toggle
+  data-label-light={toLight}
+  data-label-dark={toDark}
+  aria-label={toDark}
+  aria-pressed="false"
+  title={label}
+>
+  <span class="theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true">
+    <Icon name="solar:moon-linear" width={20} height={20} />
+  </span>
+  <span class="theme-toggle__icon theme-toggle__icon--sun" aria-hidden="true">
+    <Icon name="solar:sun-linear" width={20} height={20} />
+  </span>
+</button>
+
+<style>
+  .theme-toggle {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background-color: transparent;
+    color: var(--ink-muted);
+    transition:
+      background-color var(--duration-fast) var(--ease-standard),
+      color var(--duration-fast) var(--ease-standard);
+  }
+
+  .theme-toggle:hover,
+  .theme-toggle:focus-visible {
+    background-color: var(--surface-container-high);
+    color: var(--ink);
+  }
+
+  .theme-toggle__icon {
+    grid-area: 1 / 1;
+    display: inline-flex;
+    transition:
+      opacity var(--duration-base) var(--ease-standard),
+      transform var(--duration-base) var(--ease-spring);
+  }
+
+  .theme-toggle__icon--sun {
+    opacity: 0;
+    transform: rotate(-70deg) scale(0.6);
+  }
+
+  :global(:root[data-theme="dark"]) .theme-toggle__icon--sun {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
+
+  :global(:root[data-theme="dark"]) .theme-toggle__icon--moon {
+    opacity: 0;
+    transform: rotate(70deg) scale(0.6);
+  }
+</style>

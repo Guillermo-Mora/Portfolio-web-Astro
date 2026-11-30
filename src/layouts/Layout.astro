@@ -24,7 +24,7 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: content.hero.name,
-  jobTitle: content.hero.role,
+  jobTitle: content.role,
   description: content.metadata.description,
   url: canonical,
   image: ogImage,
@@ -43,7 +43,40 @@ const jsonLd = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#080a09" />
+
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        try {
+          var theme = null;
+          try {
+            theme = window.localStorage.getItem("gm-theme");
+          } catch (error) {
+            theme = null;
+          }
+          if (theme !== "light" && theme !== "dark") {
+            theme = window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light";
+          }
+          root.dataset.theme = theme;
+
+          var seed = null;
+          try {
+            seed = window.localStorage.getItem("gm-seed");
+          } catch (error) {
+            seed = null;
+          }
+          if (seed && /^#[0-9a-f]{6}$/i.test(seed)) {
+            root.style.setProperty("--seed", seed);
+          }
+        } catch (error) {
+          root.dataset.theme = "light";
+        }
+      })();
+    </script>
+
+    <meta name="theme-color" content="#fbf8f1" />
     <meta name="author" content={content.hero.name} />
 
     <title>{content.metadata.title}</title>
@@ -164,6 +197,13 @@ const jsonLd = {
 
   <body>
     <SkipLink label={content.skipLink} />
+    <p
+      class="sr-only"
+      role="status"
+      aria-live="polite"
+      data-palette-status
+      data-applied={content.theme.statusApplied}
+    ></p>
     <Header content={content} />
     <main id="main">
       <slot />
@@ -176,11 +216,13 @@ const jsonLd = {
       import { initLanguage } from "../scripts/language";
       import { initNav } from "../scripts/nav";
       import { initMotion } from "../scripts/motion";
+      import { initTheme } from "../scripts/theme";
 
       initAnalytics();
       initLanguage();
       initNav();
       initMotion();
+      initTheme();
     </script>
   </body>
 </html>

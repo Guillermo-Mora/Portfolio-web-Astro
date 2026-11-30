@@ -3,7 +3,7 @@ import { Icon } from "astro-icon/components";
 
 interface Props {
   href: string;
-  variant?: "primary" | "secondary" | "ghost" | "link";
+  variant?: "primary" | "secondary" | "tonal" | "text" | "stage";
   external?: boolean;
   download?: boolean;
   icon?: string;
@@ -75,91 +75,87 @@ const {
     align-items: center;
     justify-content: center;
     gap: var(--space-2);
-    min-height: 44px;
-    padding: var(--space-3) var(--space-5);
+    min-height: 48px;
+    padding: 0 var(--space-5);
     border: 1px solid transparent;
     border-radius: var(--radius-pill);
-    font-family: var(--font-mono);
+    font-family: var(--font-display);
     font-size: var(--text-sm);
-    font-weight: 500;
-    letter-spacing: 0.02em;
+    font-weight: 640;
+    letter-spacing: 0.005em;
     line-height: 1;
     text-decoration: none;
     white-space: nowrap;
     transition:
-      background-color var(--duration-fast) var(--ease-out),
-      border-color var(--duration-fast) var(--ease-out),
-      color var(--duration-fast) var(--ease-out),
-      transform var(--duration-fast) var(--ease-out);
+      background-color var(--duration-fast) var(--ease-standard),
+      border-color var(--duration-fast) var(--ease-standard),
+      color var(--duration-fast) var(--ease-standard),
+      transform var(--duration-base) var(--ease-spring);
   }
 
   .button--primary {
-    background-color: var(--color-signal);
-    border-color: var(--color-signal);
-    color: var(--color-bg);
+    background-color: var(--primary);
+    color: var(--on-primary);
   }
 
   .button--primary:hover,
   .button--primary:focus-visible {
-    background-color: var(--color-text);
-    border-color: var(--color-text);
+    background-color: var(--primary-hover);
   }
 
   .button--secondary {
+    border-color: var(--outline-strong);
     background-color: transparent;
-    border-color: var(--color-line);
-    color: var(--color-text);
+    color: var(--ink);
   }
 
   .button--secondary:hover,
   .button--secondary:focus-visible {
-    border-color: var(--color-signal);
-    color: var(--color-signal);
+    border-color: var(--primary);
+    background-color: var(--primary-container);
+    color: var(--on-primary-container);
   }
 
-  .button--ghost {
+  .button--tonal {
+    background-color: var(--secondary-container);
+    color: var(--on-secondary-container);
+  }
+
+  .button--tonal:hover,
+  .button--tonal:focus-visible {
+    background-color: var(--primary-container);
+    color: var(--on-primary-container);
+  }
+
+  .button--text {
     min-height: 40px;
-    padding: var(--space-2) var(--space-4);
-    background-color: transparent;
-    border-color: var(--color-line);
-    color: var(--color-text-muted);
-  }
-
-  .button--ghost:hover,
-  .button--ghost:focus-visible {
-    border-color: var(--color-signal);
-    color: var(--color-signal);
-  }
-
-  .button--link {
-    min-height: 44px;
-    padding: var(--space-1) 0;
+    padding: 0;
     border: 0;
-    border-radius: 0;
     background-color: transparent;
-    color: var(--color-signal);
-    text-decoration: underline;
-    text-decoration-color: transparent;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.28em;
-    transition:
-      color var(--duration-fast) var(--ease-out),
-      text-decoration-color var(--duration-fast) var(--ease-out);
+    color: var(--primary);
+    font-weight: 660;
   }
 
-  .button--link:hover,
-  .button--link:focus-visible {
-    color: var(--color-signal);
-    text-decoration-color: currentColor;
+  .button--text:hover,
+  .button--text:focus-visible {
+    color: var(--ink-strong);
+  }
+
+  .button--stage {
+    min-height: 38px;
+    padding: 0 var(--space-4);
+    background-color: var(--on-stage);
+    color: var(--stage);
+    font-size: var(--text-xs);
+  }
+
+  .button--stage:hover,
+  .button--stage:focus-visible {
+    background-color: #ffffff;
+    color: var(--stage);
   }
 
   .button :global(svg) {
     flex-shrink: 0;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .button {
-      transition: none;
-    }
   }
 </style>

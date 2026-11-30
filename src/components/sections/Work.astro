@@ -2,7 +2,7 @@
 import type { ImageMetadata } from "astro";
 import type { PortfolioContent, ProjectSlug } from "../../data/portfolio";
 import ProjectCard from "../ui/ProjectCard.astro";
-import tennisUmpire from "../../images/TennisUmpire_Project.webp";
+import tennisUmpire from "../../images/TennisUmpire.webp";
 import karateSharp from "../../images/KarateSharp_Project.webp";
 import termTetris from "../../images/termTetris.webp";
 import deathRoad from "../../images/DeathRoadProtocol.webp";
@@ -35,10 +35,8 @@ const secondary = content.work.projects.filter(
 >
   <span id="work" class="anchor-alias" aria-hidden="true"></span>
   <div class="container">
-    <div class="work__head">
-      <h2 id="projects-title" class="section-heading" data-split>
-        {content.work.title}
-      </h2>
+    <div class="work__head section-head">
+      <h2 id="projects-title" class="section-heading">{content.work.title}</h2>
     </div>
 
     {
@@ -58,7 +56,9 @@ const secondary = content.work.projects.filter(
     {
       secondary.length > 0 && (
         <div class="work__secondary">
-          <h3 class="work__secondary-label">{content.work.secondaryLabel}</h3>
+          <div class="work__secondary-head">
+            <h3 class="work__secondary-label">{content.work.secondaryLabel}</h3>
+          </div>
           <div class="work__grid">
             {secondary.map((project) => (
               <ProjectCard
@@ -75,46 +75,46 @@ const secondary = content.work.projects.filter(
 </section>
 
 <style>
-  .work__head {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-    max-width: 62ch;
-  }
-
   .work__primary {
     display: flex;
     flex-direction: column;
-    gap: clamp(40px, 7vw, 80px);
-    margin-top: clamp(40px, 7vw, 80px);
-    padding-bottom: clamp(40px, 7vw, 80px);
-    border-bottom: 1px solid var(--color-line);
+    gap: clamp(32px, 5vw, 56px);
+    margin-top: clamp(32px, 5vw, 56px);
   }
 
   .work__secondary {
-    margin-top: clamp(40px, 7vw, 80px);
+    margin-top: clamp(48px, 7vw, 88px);
+  }
+
+  .work__secondary-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding-bottom: var(--space-4);
   }
 
   .work__secondary-label {
+    color: var(--ink-strong);
     font-size: var(--text-lg);
-    font-weight: 550;
-    letter-spacing: -0.01em;
+    font-weight: 700;
+    font-stretch: 92%;
+    letter-spacing: var(--tracking-tight);
   }
 
   .work__grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: clamp(40px, 6vw, 72px) var(--gutter);
-    margin-top: clamp(24px, 4vw, 40px);
+    gap: var(--gutter);
   }
 
-  @media (min-width: 640px) {
+  @media (min-width: 700px) {
     .work__grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
-  @media (min-width: 1024px) {
+  @media (min-width: 1080px) {
     .work__grid {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }

@@ -1,32 +1,85 @@
+/* ==========================================================================
+   Material You, alive — token system
+   Every color role is derived from a single --seed. The seed is registered as
+   a <color> so the whole surface can retune with a real transition.
+   ========================================================================== */
+
+@property --seed {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #4a5e82;
+}
+
 :root {
-  /* Doppler palette */
-  --color-bg: #080a09;
-  --color-surface: #101412;
-  --color-surface-raised: #171c19;
-  --color-line: #2a322d;
-  --color-text: #f2f0e9;
-  --color-text-muted: #9aa69e;
-  --color-signal: #c6f24e;
-  --color-ice: #7ce0c3;
-  --color-android: #8ab4f8;
-  --color-karate: #ff7a45;
-  --color-term: #ffc857;
-  --color-deathroad: #6fe7ff;
+  color-scheme: light;
 
-  /* Type */
-  --font-display: "Roboto Flex", "Roboto Flex Fallback", "Helvetica Neue", Arial, sans-serif;
-  --font-mono: "JetBrains Mono", "JetBrains Mono Fallback", ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* The live seed. JS overrides this inline; the personal seed is the default. */
+  --seed: #4a5e82;
 
-  --text-xs: 0.6875rem;
-  --text-sm: 0.8125rem;
+  /* ---- Surfaces: warm paper tinted by the seed -------------------------- */
+  --surface: color-mix(in oklab, var(--seed) 4%, #fbf8f1);
+  --surface-dim: color-mix(in oklab, var(--seed) 9%, #f2ece1);
+  --surface-container-low: color-mix(in oklab, var(--seed) 5%, #f9f5ec);
+  --surface-container: color-mix(in oklab, var(--seed) 8%, #f6f0e5);
+  --surface-container-high: color-mix(in oklab, var(--seed) 12%, #f1e9db);
+  --surface-container-highest: color-mix(in oklab, var(--seed) 17%, #ebe1d0);
+  --surface-inverse: color-mix(in oklab, var(--seed) 24%, #18211c);
+
+  /* ---- Text ------------------------------------------------------------- */
+  --ink: color-mix(in oklab, var(--seed) 18%, #161913);
+  --ink-strong: #0f120e;
+  --ink-muted: color-mix(in oklab, var(--seed) 40%, #3a3f37);
+  --ink-subtle: color-mix(in oklab, var(--seed) 26%, #5c6158);
+  --ink-inverse: #f4f1e7;
+
+  /* ---- Primary roles ---------------------------------------------------- */
+  --primary: color-mix(in oklab, var(--seed) 72%, #14110c);
+  --primary-hover: color-mix(in oklab, var(--seed) 84%, #14110c);
+  --on-primary: #fffdf8;
+  --primary-container: color-mix(in oklab, var(--seed) 20%, #fdf9f2);
+  --on-primary-container: color-mix(in oklab, var(--seed) 68%, #14110c);
+
+  /* ---- Secondary roles -------------------------------------------------- */
+  --secondary-container: color-mix(in oklab, var(--seed) 28%, #efe9dd);
+  --on-secondary-container: color-mix(in oklab, var(--seed) 64%, #1b1d17);
+  --accent-warm: color-mix(in oklab, var(--seed) 42%, #c05a3c);
+
+  /* ---- Outlines --------------------------------------------------------- */
+  --outline: color-mix(in oklab, var(--seed) 16%, #c7bfb0);
+  --outline-soft: color-mix(in oklab, var(--seed) 9%, #ddd5c5);
+  --outline-strong: color-mix(in oklab, var(--seed) 32%, #8d8576);
+
+  /* ---- Deep stage (project screens) ------------------------------------- */
+  --stage: color-mix(in oklab, var(--seed) 15%, #0f1712);
+  --stage-high: color-mix(in oklab, var(--seed) 23%, #131c16);
+  --on-stage: #f4f1e7;
+  --on-stage-muted: color-mix(in oklab, var(--seed) 18%, #ccd2c6);
+  --on-stage-faint: color-mix(in oklab, var(--seed) 12%, #98a197);
+  --stage-outline: color-mix(in oklab, var(--seed) 46%, #2a342d);
+
+  /* ---- Utility ---------------------------------------------------------- */
+  --focus: var(--primary);
+  --shadow-color: color-mix(in oklab, var(--seed) 20%, #2b2a22);
+  --scrim: color-mix(in oklab, var(--seed) 30%, #0c0f0a);
+
+  /* ---- Type ------------------------------------------------------------- */
+  --font-display: "Roboto Flex", "Roboto Flex Fallback", "Helvetica Neue",
+    Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "JetBrains Mono Fallback", ui-monospace,
+    SFMono-Regular, Menlo, monospace;
+
+  --text-xs: 0.7188rem;
+  --text-sm: 0.8438rem;
   --text-base: 1rem;
-  --text-lg: 1.25rem;
-  --text-xl: clamp(1.5rem, 2.5vw, 2rem);
-  --text-2xl: clamp(2rem, 4vw, 3.5rem);
-  --text-3xl: clamp(2.75rem, 6vw, 5.5rem);
-  --text-hero: clamp(3.5rem, 9vw, 8.5rem);
+  --text-lg: 1.125rem;
+  --text-xl: clamp(1.3rem, 2.1vw, 1.7rem);
+  --text-2xl: clamp(1.85rem, 3.5vw, 2.75rem);
+  --text-3xl: clamp(2.4rem, 5.2vw, 4rem);
+  --text-hero: clamp(2.9rem, 6.2vw, 5.4rem);
+  --tracking-display: -0.05em;
+  --tracking-tight: -0.025em;
 
-  /* Space */
+  /* ---- Space (4px scale) ------------------------------------------------ */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -38,22 +91,74 @@
   --space-9: 6rem;
   --space-10: 8rem;
 
-  /* Radius */
-  --radius-sm: 6px;
-  --radius-md: 14px;
-  --radius-lg: 24px;
+  /* ---- Shape ------------------------------------------------------------ */
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --radius-xl: 36px;
+  --radius-2xl: 44px;
   --radius-pill: 999px;
 
-  /* Motion */
-  --duration-fast: 180ms;
-  --duration-base: 320ms;
-  --duration-slow: 640ms;
+  /* ---- Motion ----------------------------------------------------------- */
+  --duration-fast: 160ms;
+  --duration-base: 280ms;
+  --duration-slow: 560ms;
+  --duration-theme: 680ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-spring: cubic-bezier(0.2, 1.3, 0.3, 1);
   --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
 
-  /* Layout */
-  --layout-max: 1280px;
-  --edge: clamp(20px, 5vw, 64px);
-  --gutter: 24px;
-  --section-space: clamp(80px, 12vw, 160px);
-  --header-height: 72px;
+  /* ---- Layout ----------------------------------------------------------- */
+  --layout-max: 1320px;
+  --edge: clamp(20px, 4.5vw, 56px);
+  --gutter: clamp(16px, 2vw, 28px);
+  --section-space: clamp(72px, 9vw, 128px);
+  --header-height: 76px;
+  --rail-width: 60px;
+}
+
+/* --------------------------------------------------------------------------
+   Dark theme — same seed, night surfaces
+   -------------------------------------------------------------------------- */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --surface: color-mix(in oklab, var(--seed) 10%, #11140f);
+  --surface-dim: color-mix(in oklab, var(--seed) 6%, #0b0d0a);
+  --surface-container-low: color-mix(in oklab, var(--seed) 11%, #131611);
+  --surface-container: color-mix(in oklab, var(--seed) 14%, #151914);
+  --surface-container-high: color-mix(in oklab, var(--seed) 19%, #1a1f19);
+  --surface-container-highest: color-mix(in oklab, var(--seed) 25%, #20261f);
+  --surface-inverse: color-mix(in oklab, var(--seed) 12%, #ece7da);
+
+  --ink: color-mix(in oklab, var(--seed) 7%, #f2efe6);
+  --ink-strong: #fbf8f0;
+  --ink-muted: color-mix(in oklab, var(--seed) 20%, #c4c9bf);
+  --ink-subtle: color-mix(in oklab, var(--seed) 16%, #a0a69b);
+  --ink-inverse: #14170f;
+
+  --primary: color-mix(in oklab, var(--seed) 58%, #f4efe2);
+  --primary-hover: color-mix(in oklab, var(--seed) 46%, #fbf6e9);
+  --on-primary: color-mix(in oklab, var(--seed) 52%, #10140d);
+  --primary-container: color-mix(in oklab, var(--seed) 42%, #1d241b);
+  --on-primary-container: color-mix(in oklab, var(--seed) 16%, #f2eee2);
+
+  --secondary-container: color-mix(in oklab, var(--seed) 34%, #222a21);
+  --on-secondary-container: color-mix(in oklab, var(--seed) 12%, #eeeadd);
+  --accent-warm: color-mix(in oklab, var(--seed) 34%, #e08a6d);
+
+  --outline: color-mix(in oklab, var(--seed) 24%, #4b5248);
+  --outline-soft: color-mix(in oklab, var(--seed) 15%, #333a31);
+  --outline-strong: color-mix(in oklab, var(--seed) 36%, #7c8478);
+
+  --stage: color-mix(in oklab, var(--seed) 12%, #0a0d09);
+  --stage-high: color-mix(in oklab, var(--seed) 19%, #10140e);
+  --on-stage: #f4f1e7;
+  --on-stage-muted: color-mix(in oklab, var(--seed) 18%, #ccd2c6);
+  --on-stage-faint: color-mix(in oklab, var(--seed) 12%, #98a197);
+  --stage-outline: color-mix(in oklab, var(--seed) 42%, #2a342d);
+
+  --shadow-color: #000;
+  --scrim: color-mix(in oklab, var(--seed) 24%, #050704);
 }
