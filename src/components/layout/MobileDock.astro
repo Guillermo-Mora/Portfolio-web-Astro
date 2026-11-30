@@ -12,12 +12,13 @@ const items = content.navigation;
 const icons: Record<string, string> = {
   projects: "solar:folder-linear",
   experience: "solar:case-linear",
+  about: "solar:user-linear",
   contact: "solar:letter-linear",
 };
 ---
 
 <nav class="dock" aria-label={content.a11y.mobileNavigation}>
-  <ul class="dock__list">
+  <ul class="dock__list" style={`--dock-count: ${items.length}`}>
     {
       items.map((item) => (
         <li>
@@ -46,7 +47,7 @@ const icons: Record<string, string> = {
 
   .dock__list {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--dock-count, 3), minmax(0, 1fr));
     align-items: center;
     gap: var(--space-1);
     list-style: none;

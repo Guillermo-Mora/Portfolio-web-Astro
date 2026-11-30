@@ -88,17 +88,9 @@ const {
     transition: transform var(--duration-slow) var(--ease-out);
   }
 
-  /* ---- Phone: transparent lineup on a flat neutral stage ---------------- */
-  .media-frame--phone .media-frame__stage {
-    align-items: flex-end;
-    padding: clamp(20px, 3vw, 36px) clamp(12px, 2vw, 26px) 0;
-    background-color: var(--surface-container-high);
-  }
-
-  .media-frame--phone .media-frame__screen :global(img) {
-    object-fit: contain;
-    object-position: center bottom;
-    filter: drop-shadow(0 28px 42px rgba(0, 0, 0, 0.42));
+  /* ---- Image: full-bleed capture that fills the media frame -------------- */
+  .media-frame--image .media-frame__stage {
+    aspect-ratio: 16 / 9;
   }
 
   /* ---- Game: key art inside a tinted tonal frame ------------------------- */

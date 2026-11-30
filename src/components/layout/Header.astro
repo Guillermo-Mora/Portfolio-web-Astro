@@ -45,7 +45,6 @@ const swatch = `conic-gradient(${seeds
         <summary
           class="palette__trigger"
           aria-label={content.theme.paletteLabel}
-          title={content.theme.paletteLabel}
         >
           <span
             class="palette__swatch"
@@ -67,7 +66,6 @@ const swatch = `conic-gradient(${seeds
                     data-seed-label={seed.label}
                     aria-pressed={index === 0 ? "true" : "false"}
                     aria-label={`${content.theme.usePalette}: ${seed.label}`}
-                    title={seed.label}
                   >
                     <span
                       class="palette__dot"

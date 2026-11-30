@@ -1,5 +1,6 @@
 ---
 import type { PortfolioContent } from "../../data/portfolio";
+import { Icon } from "astro-icon/components";
 import Button from "../ui/Button.astro";
 import Portrait from "../ui/Portrait.astro";
 import { heroPortrait } from "../../images/portraits";
@@ -18,18 +19,8 @@ const nameParts = content.hero.name.split(" ");
     <div class="hero__identity">
       <h1 id="hero-title" class="hero__name">
         {
-          nameParts.map((part, index) => (
-            <span
-              class:list={[
-                "hero__name-line",
-                {
-                  "hero__name-line--soft":
-                    nameParts.length === 3 && index === 1,
-                },
-              ]}
-            >
-              {part}
-            </span>
+          nameParts.map((part) => (
+            <span class="hero__name-line">{part}</span>
           ))
         }
       </h1>
@@ -37,7 +28,12 @@ const nameParts = content.hero.name.split(" ");
       <p class="hero__intro">{content.hero.intro}</p>
 
       <div class="hero__status">
-        <strong class="hero__location">{content.hero.location}</strong>
+        <p class="hero__location">
+          <span class="hero__location-icon" aria-hidden="true">
+            <Icon name="solar:map-point-linear" width={16} height={16} />
+          </span>
+          {content.hero.location}
+        </p>
         <p class="hero__availability">
           <span class="hero__led" aria-hidden="true"></span>
           {content.hero.availability}
@@ -113,13 +109,6 @@ const nameParts = content.hero.name.split(" ");
     display: block;
   }
 
-  .hero__name-line--soft {
-    color: var(--primary);
-    font-weight: 380;
-    font-stretch: 108%;
-    letter-spacing: -0.045em;
-  }
-
   .hero__intro {
     max-width: 40ch;
     margin-top: clamp(18px, 2.6vw, 26px);
@@ -131,16 +120,25 @@ const nameParts = content.hero.name.split(" ");
 
   .hero__status {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-2) var(--space-4);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
     margin-top: clamp(20px, 3vw, 30px);
   }
 
   .hero__location {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
     color: var(--ink);
     font-size: var(--text-sm);
     font-weight: 680;
+    line-height: 1.4;
+  }
+
+  .hero__location-icon {
+    display: inline-flex;
+    color: var(--primary);
   }
 
   .hero__availability {

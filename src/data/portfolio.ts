@@ -2,11 +2,12 @@ export type Locale = "en" | "es";
 
 export type ProjectSlug =
   | "tennis-umpire"
+  | "pachli"
   | "karate-sharp"
   | "term-tetris"
   | "death-road-protocol";
 
-export type ProjectFrame = "phone" | "game" | "terminal";
+export type ProjectFrame = "image" | "game" | "terminal";
 
 export interface NavItem {
   id: string;
@@ -65,6 +66,8 @@ export interface ExperienceEntry {
   company: string;
   location: string;
   summary: string;
+  /** Bullet points with concrete achievements or responsibilities. */
+  highlights: string[];
   date: string;
 }
 
@@ -202,12 +205,13 @@ export const en: PortfolioContent = {
   navigation: [
     { id: "projects", label: "Projects" },
     { id: "experience", label: "Experience" },
+    { id: "about", label: "About" },
     { id: "contact", label: "Contact" },
   ],
   skipLink: "Skip to content",
   hero: {
     name: "Guillermo Mora Mortes",
-    location: "Valencia, SPAIN",
+    location: "Valencia, Spain",
     availability: "Available for junior roles and internships",
     intro:
       "Native Android developer focused on building useful software people actually use.",
@@ -227,7 +231,7 @@ export const en: PortfolioContent = {
         description:
           "Native Android app for live tennis scoring and match management, with player and results tracking.",
         stack: ["Kotlin", "Jetpack Compose", "Room", "Android"],
-        frame: "phone",
+        frame: "image",
         seed: "#6b8e4e",
         inDevelopment: true,
         imageAlt: "Tennis Umpire app shown on three Android phones",
@@ -235,6 +239,30 @@ export const en: PortfolioContent = {
           {
             label: "GitHub",
             url: "https://github.com/Guillermo-Mora/TennisUmpire",
+            category: "github",
+          },
+        ],
+      },
+       {
+        slug: "pachli",
+        title: "Pachli - Open Source Contributor",
+        tier: "primary",
+        description:
+          "Native Android Mastodon client for the Mastodon social media, under the Nivenly Foundation.",
+        stack: ["Android", "Kotlin", "XML Views"],
+        frame: "image",
+        seed: "#84418a",
+        inDevelopment: false,
+        imageAlt: "Pachli app shown on Android phone",
+        links: [
+          {
+            label: "GitHub",
+            url: "https://github.com/pachli/pachli-android",
+            category: "github",
+          },
+          {
+            label: "Contributions",
+            url: "https://pachli.app/pachli/2026/11/29/3.11.0-release.html",
             category: "github",
           },
         ],
@@ -352,7 +380,12 @@ export const en: PortfolioContent = {
         company: "UPV",
         location: "Valencia, Spain",
         summary:
-          "Designed and built a full-stack application from scratch to manage teacher absences and on-call shifts.",
+          "Led a 3-person team building an internal app for teacher absences and on-call shifts, replacing the school's paper process.",
+        highlights: [
+          "Ran requirements gathering with teachers and designed the PostgreSQL schema and the automatic shift-assignment logic.",
+          "Led sprints end to end — board, task assignment, meetings, PR reviews — and wrote the largest share of the Kotlin/Ktor + Kotlin Multiplatform codebase.",
+          "Presented it to the school, which expressed interest in funding completion; scope exceeded the term, leaving the app partially implemented."
+        ],
         date: "April – June 2026",
       },
       {
@@ -360,7 +393,13 @@ export const en: PortfolioContent = {
         company: "Ahora Software",
         location: "Valencia, Spain",
         summary:
-          "Worked with BI tools, databases and frontend, and built low-code applications.",
+          "100-hour training internship covering BI, low-code development and ERP, working hands-on with realistic SQL Server databases.",
+        highlights: [
+          "Practised SQL Server querying on realistic databases, writing and optimising queries to retrieve exactly the needed data as efficiently as possible.",
+          "Built reporting dashboards in Power BI and a second BI tool, on real SQL Server data.",
+          "Developed a low-code Pokémon card inventory app in Flexygo — full CRUD over your collection — including its frontend design.",
+          "Completed introductory training in frontend web development and in the company's Ahora 5 ERP."
+        ],
         date: "May 2025",
       },
       {
@@ -368,7 +407,13 @@ export const en: PortfolioContent = {
         company: "Doctor Phone",
         location: "Valencia, Spain",
         summary:
-          "Built the shop's website and provided technical support: customer service, device repair and equipment maintenance.",
+          "Mobile-device and computer repair shop in Valencia; I owned its web presence and visual identity alongside day-to-day technical support.",
+        highlights: [
+          "Built the shop's website from scratch in HTML, CSS and JavaScript and worked on its local SEO, which moved it noticeably up the results for mobile-repair searches in Valencia.",
+          "Designed a new logo and in-store poster from scratch in Inkscape; the shop adopted both and put the poster in its window.",
+          "Ran the shop's social media to widen its reach and bring in new customers.",
+          "Covered customer service, mobile and computer repair and maintenance, and store inventory management."
+        ],
         date: "April – June 2024",
       },
     ],
@@ -488,12 +533,13 @@ export const es: PortfolioContent = {
   navigation: [
     { id: "projects", label: "Proyectos" },
     { id: "experience", label: "Experiencia" },
+    { id: "about", label: "Sobre mí" },
     { id: "contact", label: "Contacto" },
   ],
   skipLink: "Saltar al contenido",
   hero: {
     name: "Guillermo Mora Mortes",
-    location: "Valencia, ESPAÑA",
+    location: "Valencia, España",
     availability: "Disponible para puestos junior y prácticas",
     intro:
       "Desarrollador Android nativo centrado en crear software útil que la gente realmente use.",
@@ -513,7 +559,7 @@ export const es: PortfolioContent = {
         description:
           "Aplicación Android nativa para llevar marcadores de tenis en vivo, gestión de partidos, seguimiento de jugadores y resultados.",
         stack: ["Kotlin", "Jetpack Compose", "Room", "Android"],
-        frame: "phone",
+        frame: "image",
         seed: "#6b8e4e",
         inDevelopment: true,
         imageAlt: "Aplicación Tennis Umpire mostrada en tres teléfonos Android",
@@ -521,6 +567,30 @@ export const es: PortfolioContent = {
           {
             label: "GitHub",
             url: "https://github.com/Guillermo-Mora/TennisUmpire",
+            category: "github",
+          },
+        ],
+      },
+       {
+        slug: "pachli",
+        title: "Pachli - Contribuidor Open Source",
+        tier: "primary",
+        description:
+          "Native Android Mastodon client for the Mastodon social media, under the Nivenly Foundation.",
+        stack: ["Android", "Kotlin", "XML Views"],
+        frame: "image",
+        seed: "#84418a",
+        inDevelopment: false,
+        imageAlt: "Aplicación Pachli mostrada en teléfono Android",
+        links: [
+          {
+            label: "GitHub",
+            url: "https://github.com/Guillermo-Mora/TennisUmpire",
+            category: "github",
+          },
+          {
+            label: "Contributions",
+            url: "https://pachli.app/pachli/2026/11/29/3.11.0-release.html",
             category: "github",
           },
         ],
@@ -618,7 +688,7 @@ export const es: PortfolioContent = {
       {
         label: "Flujo asistido por IA",
         items: [
-           "Claude Code",
+          "Claude Code",
           "OpenCode",
           "Local Ollama",
           "Spec Driven Development",
@@ -638,7 +708,12 @@ export const es: PortfolioContent = {
         company: "UPV",
         location: "Valencia, España",
         summary:
-          "Diseñé y construí desde cero una aplicación full-stack para gestionar las ausencias del profesorado y las guardias.",
+          "Dirigí un equipo de 3 personas en la creación de una aplicación interna para gestionar ausencias y guardias del profesorado, sustituyendo el proceso en papel del centro.",
+        highlights: [
+          "Lideré la toma de requisitos con el profesorado y diseñé el esquema de base de datos en PostgreSQL y la lógica de asignación automática de guardias.",
+          "Dirigí los sprints de principio a fin —tablero, asignación de tareas, reuniones y revisión de pull requests— y escribí la mayor parte del código del proyecto en Kotlin/Ktor + Kotlin Multiplatform.",
+          "Presenté el proyecto al centro, que mostró interés en financiar su finalización; el alcance superó el trimestre y la app quedó parcialmente implementada."
+        ],
         date: "Abril – Junio 2026",
       },
       {
@@ -646,7 +721,13 @@ export const es: PortfolioContent = {
         company: "Ahora Software",
         location: "Valencia, España",
         summary:
-          "Trabajé con herramientas de BI, bases de datos y frontend, y construí aplicaciones low-code.",
+          "Prácticas formativas de 100 horas en BI, desarrollo low-code y ERP, trabajando con bases de datos SQL Server realistas.",
+        highlights: [
+          "Practiqué consultas sobre SQL Server en bases de datos realistas, escribiendo y optimizando queries para obtener exactamente los datos necesarios de la forma más eficiente posible.",
+          "Construí dashboards en Power BI y en una segunda herramienta de BI, sobre datos reales de SQL Server.",
+          "Desarrollé una aplicación low-code de inventario de cartas Pokémon en Flexygo —con gestión completa del inventario— incluyendo el diseño frontend.",
+          "Completé formación introductoria en desarrollo web frontend y en el ERP de la empresa, Ahora 5."
+        ],
         date: "Mayo 2025",
       },
       {
@@ -654,7 +735,13 @@ export const es: PortfolioContent = {
         company: "Doctor Phone",
         location: "Valencia, España",
         summary:
-          "Creé el sitio web de la tienda y realicé soporte técnico: atención al cliente, reparación de dispositivos y mantenimiento de equipos.",
+          "Tienda de reparación de móviles y ordenadores en Valencia; me encargué de su presencia web y su identidad visual además del soporte técnico diario.",
+        highlights: [
+          "Desarrollé la web de la tienda desde cero en HTML, CSS y JavaScript y trabajé su SEO local, lo que la subió notablemente en los resultados de búsqueda de reparación de móviles en Valencia.",
+          "Diseñé desde cero un nuevo logo y un cartel para el local con Inkscape; la tienda adoptó ambos y colgó el cartel en su escaparate.",
+          "Gestioné las redes sociales de la tienda para ampliar su alcance y atraer nuevos clientes.",
+          "Cubrí atención al cliente, reparación y mantenimiento de móviles y ordenadores, y gestión del inventario del local."
+        ],
         date: "Abril – Junio 2024",
       },
     ],

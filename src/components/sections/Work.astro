@@ -3,6 +3,7 @@ import type { ImageMetadata } from "astro";
 import type { PortfolioContent, ProjectSlug } from "../../data/portfolio";
 import ProjectCard from "../ui/ProjectCard.astro";
 import tennisUmpire from "../../images/TennisUmpire.webp";
+import pachli from "../../images/Pachli.webp"
 import karateSharp from "../../images/KarateSharp_Project.webp";
 import termTetris from "../../images/termTetris.webp";
 import deathRoad from "../../images/DeathRoadProtocol.webp";
@@ -15,6 +16,7 @@ const { content } = Astro.props;
 
 const images: Record<ProjectSlug, ImageMetadata> = {
   "tennis-umpire": tennisUmpire,
+  "pachli": pachli,
   "karate-sharp": karateSharp,
   "term-tetris": termTetris,
   "death-road-protocol": deathRoad,

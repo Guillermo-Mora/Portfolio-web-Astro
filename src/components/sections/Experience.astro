@@ -34,6 +34,15 @@ const { content } = Astro.props;
                 <span class="experience__location">{entry.location}</span>
               </p>
               <p class="experience__summary">{entry.summary}</p>
+              {
+                entry.highlights.length > 0 && (
+                  <ul class="experience__highlights">
+                    {entry.highlights.map((highlight) => (
+                      <li>{highlight}</li>
+                    ))}
+                  </ul>
+                )
+              }
             </div>
           </li>
         ))
@@ -106,6 +115,35 @@ const { content } = Astro.props;
     font-size: var(--text-sm);
     line-height: 1.6;
     text-wrap: pretty;
+  }
+
+  .experience__highlights {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+    list-style: none;
+  }
+
+  .experience__highlights li {
+    position: relative;
+    padding-left: var(--space-4);
+    color: var(--ink-muted);
+    font-size: var(--text-sm);
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+
+  .experience__highlights li::before {
+    content: "";
+    position: absolute;
+    top: 0.62em;
+    left: 0;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--primary);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--primary) 18%, transparent);
   }
 
   @media (min-width: 768px) {
