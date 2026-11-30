@@ -243,12 +243,12 @@ export const en: PortfolioContent = {
           },
         ],
       },
-       {
+      {
         slug: "pachli",
-        title: "Pachli - Open Source Contributor",
+        title: "Pachli — Open Source Contributor",
         tier: "primary",
         description:
-          "Native Android Mastodon client for the Mastodon social media, under the Nivenly Foundation.",
+          "Native Android Mastodon client under the Nivenly Foundation.",
         stack: ["Android", "Kotlin", "XML Views"],
         frame: "image",
         seed: "#84418a",
@@ -365,8 +365,6 @@ export const en: PortfolioContent = {
           "Local Ollama",
           "Spec Driven Development",
           "OpenSpec",
-          "DeepSeek",
-          "Claude"
         ],
       },
     ],
@@ -420,9 +418,10 @@ export const en: PortfolioContent = {
   },
   about: {
     id: "about",
-    title: "Android native, curious by default",
+    title: "A bit about me",
     bio: [
-      "Creative and a Linux and self-hosting enthusiast.",
+      "I started at 17 flashing custom ROMs onto a cheap phone nobody supported, and after weeks of testing ended up publishing the guide to the only compatible GSI on XDA Developers. That urge to open things up and see how they work led me to Kotlin and Android.",
+      "Linux and self-hosting take up a good part of my free time: I like tinkering with the system, hosting my own services and keeping everything under my control. I'm also into hardware — building my own machines and poking at them. When I'm not doing any of that, you'll find me playing tennis, padel or running."
     ],
     portraitAlt: "Portrait of Guillermo Mora Mortes",
     languagesLabel: "Spoken languages",
@@ -571,12 +570,12 @@ export const es: PortfolioContent = {
           },
         ],
       },
-       {
+      {
         slug: "pachli",
-        title: "Pachli - Contribuidor Open Source",
+        title: "Pachli — Contribuidor Open Source",
         tier: "primary",
         description:
-          "Native Android Mastodon client for the Mastodon social media, under the Nivenly Foundation.",
+          "Cliente Android nativo de Mastodon bajo la Nivenly Foundation.",
         stack: ["Android", "Kotlin", "XML Views"],
         frame: "image",
         seed: "#84418a",
@@ -585,11 +584,11 @@ export const es: PortfolioContent = {
         links: [
           {
             label: "GitHub",
-            url: "https://github.com/Guillermo-Mora/TennisUmpire",
+            url: "https://github.com/pachli/pachli-android",
             category: "github",
           },
           {
-            label: "Contributions",
+            label: "Contribuciones",
             url: "https://pachli.app/pachli/2026/11/29/3.11.0-release.html",
             category: "github",
           },
@@ -693,8 +692,6 @@ export const es: PortfolioContent = {
           "Local Ollama",
           "Spec Driven Development",
           "OpenSpec",
-          "DeepSeek",
-          "Claude"
         ],
       },
     ],
@@ -748,9 +745,10 @@ export const es: PortfolioContent = {
   },
   about: {
     id: "about",
-    title: "Android nativo, curioso por defecto",
+    title: "Un poco sobre mí",
     bio: [
-      "Creativo y entusiasta de Linux y del self-hosting.",
+      "Empecé a los 17 flasheando custom ROMs en un móvil barato que nadie soportaba, y tras semanas de pruebas acabé publicando en XDA Developers la guía de la única GSI compatible. Ese afán por abrir las cosas y ver cómo funcionan me llevó a Kotlin y a Android.",
+      "Linux y el self-hosting ocupan buena parte de mi tiempo libre: me gusta trastear con el sistema, hostear mis propios servicios y tenerlo todo bajo control. También me gusta el hardware —montar mis equipos y cacharrear con ellos—. Y cuando no estoy con nada de eso, me encontrarás jugando a tenis, pádel o saliendo a correr."
     ],
     portraitAlt: "Retrato de Guillermo Mora Mortes",
     languagesLabel: "Idiomas",
