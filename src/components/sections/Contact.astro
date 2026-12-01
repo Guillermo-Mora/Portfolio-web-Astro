@@ -9,9 +9,6 @@ interface Props {
 
 const { content } = Astro.props;
 const cvFile = content.contact.cv.href.split("/").pop() ?? "cv.pdf";
-const emailParts = content.contact.email.split("@");
-const emailUser = emailParts[0];
-const emailDomain = emailParts.slice(1).join("@");
 ---
 
 <section
@@ -34,16 +31,7 @@ const emailDomain = emailParts.slice(1).join("@");
               href={`mailto:${content.contact.email}`}
               aria-label={`${content.contact.emailLabel}: ${content.contact.email}`}
             >
-              {
-                emailDomain ? (
-                  <>
-                    {emailUser}
-                    <wbr />@{emailDomain}
-                  </>
-                ) : (
-                  content.contact.email
-                )
-              }
+              {content.contact.email}
             </a>
             <button
               class="contact__copy"
@@ -185,10 +173,12 @@ const emailDomain = emailParts.slice(1).join("@");
 
   .contact__email-block {
     margin-top: clamp(28px, 4vw, 44px);
+    container-type: inline-size;
   }
 
   .contact__email-row {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: var(--space-3);
     margin-top: var(--space-2);
@@ -196,13 +186,13 @@ const emailDomain = emailParts.slice(1).join("@");
 
   .contact__email {
     color: var(--on-primary-container);
-    font-size: clamp(1.5rem, 4.2vw, 3rem);
+    font-size: clamp(1rem, 6.6cqw, 3rem);
     font-weight: 720;
     font-stretch: 90%;
     line-height: 1.05;
     letter-spacing: -0.035em;
     text-decoration: none;
-    word-break: break-word;
+    white-space: nowrap;
   }
 
   .contact__email:hover,

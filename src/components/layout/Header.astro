@@ -21,7 +21,7 @@ const swatch = `conic-gradient(${seeds
   .join(", ")})`;
 ---
 
-<header class="appbar" data-appbar>
+<header class="appbar">
   <div class="appbar__inner container">
     <a
       class="wordmark"
@@ -109,14 +109,6 @@ const swatch = `conic-gradient(${seeds
     height: var(--header-height);
     border-bottom: 1px solid var(--outline-soft);
     background-color: var(--surface);
-    transition:
-      box-shadow var(--duration-base) var(--ease-standard),
-      border-color var(--duration-base) var(--ease-standard);
-  }
-
-  .appbar.is-scrolled {
-    border-bottom-color: transparent;
-    box-shadow: 0 18px 40px -34px var(--shadow-color);
   }
 
   .appbar__inner {

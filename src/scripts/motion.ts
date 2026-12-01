@@ -5,24 +5,6 @@ export function initMotion(): void {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const finePointer = window.matchMedia("(pointer: fine)").matches;
 
-  const appbar = document.querySelector<HTMLElement>("[data-appbar]");
-  if (appbar) {
-    let frame = 0;
-    const onScroll = () => {
-      if (frame) return;
-      frame = window.requestAnimationFrame(() => {
-        frame = 0;
-        appbar.classList.toggle("is-scrolled", window.scrollY > 6);
-      });
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    cleanups.push(() => {
-      window.cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", onScroll);
-    });
-  }
-
   if (!reduce && finePointer) {
     document
       .querySelectorAll<HTMLElement>("[data-magnetic]")
