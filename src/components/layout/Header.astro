@@ -1,6 +1,7 @@
 ---
 import type { PortfolioContent } from "../../data/portfolio";
 import { seedOptions } from "../../data/portfolio";
+import logoMark from "../../images/LogoPersonalSmall.png";
 import LanguageToggle from "../ui/LanguageToggle.astro";
 import ThemeToggle from "../ui/ThemeToggle.astro";
 
@@ -27,7 +28,11 @@ const swatch = `conic-gradient(${seeds
       href="#top"
       aria-label={`${content.hero.name} — ${content.role}`}
     >
-      GM<span aria-hidden="true">.</span>
+      <span
+        class="wordmark__mark"
+        style={`--logo-src: url('${logoMark.src}')`}
+        aria-hidden="true"
+      ></span>
     </a>
 
     <nav class="appbar__nav" aria-label={content.a11y.mainNavigation}>
@@ -122,18 +127,35 @@ const swatch = `conic-gradient(${seeds
   }
 
   .wordmark {
+    display: inline-flex;
     flex-shrink: 0;
-    color: var(--ink-strong);
-    font-size: 1.5rem;
-    font-weight: 830;
-    font-stretch: 88%;
-    letter-spacing: -0.06em;
-    line-height: 1;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
     text-decoration: none;
   }
 
-  .wordmark span {
-    color: var(--primary);
+  /* The PNG is a flat black mark on a square 128 × 128 canvas, so it is used
+     as a mask painted with the theme ink colour instead of as a plain image.
+     The alpha bounds sit at y 32–85, which is cropped out by the mask size
+     and position below. */
+  .wordmark__mark {
+    --mark-size: 58px;
+
+    display: block;
+    width: var(--mark-size);
+    height: calc(var(--mark-size) * 53 / 128);
+    background-color: var(--ink-strong);
+    transition: background-color var(--duration-theme) var(--ease-standard);
+    -webkit-mask-image: var(--logo-src);
+    mask-image: var(--logo-src);
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: var(--mark-size) var(--mark-size);
+    mask-size: var(--mark-size) var(--mark-size);
+    -webkit-mask-position: 0 calc(var(--mark-size) * -32 / 128);
+    mask-position: 0 calc(var(--mark-size) * -32 / 128);
   }
 
   .appbar__nav {
