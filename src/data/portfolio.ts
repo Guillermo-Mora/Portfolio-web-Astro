@@ -380,9 +380,9 @@ export const en: PortfolioContent = {
         summary:
           "Led a 3-person team building an internal app for teacher absences and on-call shifts, replacing the school's paper process.",
         highlights: [
-          "Ran requirements gathering with teachers and designed the PostgreSQL schema and the automatic shift-assignment logic.",
-          "Led sprints end to end — board, task assignment, meetings, PR reviews — and wrote the largest share of the Kotlin/Ktor + Kotlin Multiplatform codebase.",
-          "Presented it to the school, which expressed interest in funding completion; scope exceeded the term, leaving the app partially implemented."
+          "Gathered requirements with teachers and designed the PostgreSQL schema and the automatic shift-assignment logic.",
+          "Led sprints end to end (board, tasks, meetings, PR reviews) and built the core in Kotlin/Ktor + Kotlin Multiplatform.",
+          "Presented it to the school, which wanted to fund its completion; scope outgrew the term."
         ],
         date: "April – June 2026",
       },
@@ -391,12 +391,11 @@ export const en: PortfolioContent = {
         company: "Ahora Software",
         location: "Valencia, Spain",
         summary:
-          "100-hour training internship covering BI, low-code development and ERP, working hands-on with realistic SQL Server databases.",
+          "100-hour internship covering BI, low-code development and ERP on SQL Server databases.",
         highlights: [
-          "Practised SQL Server querying on realistic databases, writing and optimising queries to retrieve exactly the needed data as efficiently as possible.",
-          "Built reporting dashboards in Power BI and a second BI tool, on real SQL Server data.",
-          "Developed a low-code Pokémon card inventory app in Flexygo — full CRUD over your collection — including its frontend design.",
-          "Completed introductory training in frontend web development and in the company's Ahora 5 ERP."
+          "Wrote and optimised SQL Server queries to pull exactly the data needed.",
+          "Built dashboards in Power BI and a second BI tool.",
+          "Built a low-code Pokémon card inventory app in Flexygo, frontend design included."
         ],
         date: "May 2025",
       },
@@ -405,12 +404,11 @@ export const en: PortfolioContent = {
         company: "Doctor Phone",
         location: "Valencia, Spain",
         summary:
-          "Mobile-device and computer repair shop in Valencia; I owned its web presence and visual identity alongside day-to-day technical support.",
+          "Mobile and computer repair shop in Valencia; I owned its web presence and visual identity alongside day-to-day technical support.",
         highlights: [
-          "Built the shop's website from scratch in HTML, CSS and JavaScript and worked on its local SEO, which moved it noticeably up the results for mobile-repair searches in Valencia.",
-          "Designed a new logo and in-store poster from scratch in Inkscape; the shop adopted both and put the poster in its window.",
-          "Ran the shop's social media to widen its reach and bring in new customers.",
-          "Covered customer service, mobile and computer repair and maintenance, and store inventory management."
+          "Built the site from scratch in HTML, CSS and JavaScript and improved its local SEO, moving it up in Valencia mobile-repair searches.",
+          "Designed a new logo and in-store poster in Inkscape (both adopted) and ran the shop's social media.",
+          "Covered customer service, device repair and maintenance, and inventory management."
         ],
         date: "April – June 2024",
       },
@@ -705,11 +703,11 @@ export const es: PortfolioContent = {
         company: "UPV",
         location: "Valencia, España",
         summary:
-          "Dirigí un equipo de 3 personas en la creación de una aplicación interna para gestionar ausencias y guardias del profesorado, sustituyendo el proceso en papel del centro.",
+          "Lideré un equipo de 3 personas en una aplicación interna para gestionar ausencias y guardias del profesorado, sustituyendo el proceso en papel del centro.",
         highlights: [
-          "Lideré la toma de requisitos con el profesorado y diseñé el esquema de base de datos en PostgreSQL y la lógica de asignación automática de guardias.",
-          "Dirigí los sprints de principio a fin —tablero, asignación de tareas, reuniones y revisión de pull requests— y escribí la mayor parte del código del proyecto en Kotlin/Ktor + Kotlin Multiplatform.",
-          "Presenté el proyecto al centro, que mostró interés en financiar su finalización; el alcance superó el trimestre y la app quedó parcialmente implementada."
+          "Recogí los requisitos con el profesorado y diseñé el esquema PostgreSQL y la lógica de asignación automática de guardias.",
+          "Lideré los sprints de principio a fin (tablero, tareas, reuniones, PRs) e implementé el núcleo en Kotlin/Ktor + Kotlin Multiplatform.",
+          "Lo presenté al centro, que quiso financiar su finalización; el alcance superó el trimestre."
         ],
         date: "Abril – Junio 2026",
       },
@@ -718,12 +716,11 @@ export const es: PortfolioContent = {
         company: "Ahora Software",
         location: "Valencia, España",
         summary:
-          "Prácticas formativas de 100 horas en BI, desarrollo low-code y ERP, trabajando con bases de datos SQL Server realistas.",
+          "Prácticas de 100 horas en BI, desarrollo low-code y ERP sobre bases de datos SQL Server.",
         highlights: [
-          "Practiqué consultas sobre SQL Server en bases de datos realistas, escribiendo y optimizando queries para obtener exactamente los datos necesarios de la forma más eficiente posible.",
-          "Construí dashboards en Power BI y en una segunda herramienta de BI, sobre datos reales de SQL Server.",
-          "Desarrollé una aplicación low-code de inventario de cartas Pokémon en Flexygo —con gestión completa del inventario— incluyendo el diseño frontend.",
-          "Completé formación introductoria en desarrollo web frontend y en el ERP de la empresa, Ahora 5."
+          "Escribí y optimicé queries en SQL Server para extraer exactamente los datos necesarios.",
+          "Construí dashboards en Power BI y en una segunda herramienta de BI.",
+          "Desarrollé una app low-code de inventario de cartas Pokémon en Flexygo, con diseño frontend incluido."
         ],
         date: "Mayo 2025",
       },
@@ -732,12 +729,11 @@ export const es: PortfolioContent = {
         company: "Doctor Phone",
         location: "Valencia, España",
         summary:
-          "Tienda de reparación de móviles y ordenadores en Valencia; me encargué de su presencia web y su identidad visual además del soporte técnico diario.",
+          "Tienda de reparación de móviles y ordenadores en Valencia; llevé su presencia web y su identidad visual, además del soporte técnico diario.",
         highlights: [
-          "Desarrollé la web de la tienda desde cero en HTML, CSS y JavaScript y trabajé su SEO local, lo que la subió notablemente en los resultados de búsqueda de reparación de móviles en Valencia.",
-          "Diseñé desde cero un nuevo logo y un cartel para el local con Inkscape; la tienda adoptó ambos y colgó el cartel en su escaparate.",
-          "Gestioné las redes sociales de la tienda para ampliar su alcance y atraer nuevos clientes.",
-          "Cubrí atención al cliente, reparación y mantenimiento de móviles y ordenadores, y gestión del inventario del local."
+          "Desarrollé la web desde cero en HTML, CSS y JavaScript y trabajé el SEO local, mejorando su posición en búsquedas de reparación de móviles en Valencia.",
+          "Diseñé desde cero el logo y un cartel con Inkscape (adoptados por la tienda) y gestioné sus redes sociales.",
+          "Cubrí atención al cliente, reparación y mantenimiento de equipos, y gestión del inventario."
         ],
         date: "Abril – Junio 2024",
       },
