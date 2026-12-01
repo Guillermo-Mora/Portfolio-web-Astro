@@ -195,9 +195,9 @@ export const en: PortfolioContent = {
   role: "Native Android developer",
   metadata: {
     title:
-      "Guillermo Mora Mortes — Native Android Developer in Valencia | Available immediately",
+      "Guillermo Mora Mortes — Native Android Developer in Valencia",
     description:
-      "Guillermo Mora Mortes is a native Android developer in Valencia, available immediately for junior roles and internships, working with Kotlin, Jetpack Compose and Room.",
+      "Guillermo Mora Mortes is a native Android developer in Valencia.",
     ogLocale: "en_US",
     ogLocaleAlternate: "es_ES",
     ogImageAlt: "Guillermo Mora Mortes, native Android developer in Valencia",
@@ -520,9 +520,9 @@ export const es: PortfolioContent = {
   role: "Desarrollador Android nativo",
   metadata: {
     title:
-      "Guillermo Mora Mortes — Desarrollador Android nativo en Valencia | Disponible inmediatamente",
+      "Guillermo Mora Mortes — Desarrollador Android nativo en Valencia",
     description:
-      "Guillermo Mora Mortes es desarrollador Android nativo en Valencia y está disponible inmediatamente para puestos junior y prácticas. Trabaja con Kotlin, Jetpack Compose y Room.",
+      "Guillermo Mora Mortes es desarrollador Android nativo en Valencia.",
     ogLocale: "es_ES",
     ogLocaleAlternate: "en_US",
     ogImageAlt: "Guillermo Mora Mortes, desarrollador Android nativo en Valencia",
